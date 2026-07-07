@@ -283,8 +283,8 @@ export function SpaceShooter404() {
   return (
     <div className="relative flex min-h-[calc(100vh-8rem)] flex-col bg-slate-950 text-slate-100 sm:min-h-[calc(100vh-9rem)]">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-1/4 top-0 h-[60%] w-[70%] rounded-full bg-indigo-600/10 blur-[100px]" />
-        <div className="absolute -right-1/4 bottom-0 h-[50%] w-[60%] rounded-full bg-violet-600/10 blur-[90px]" />
+        <div className="absolute -left-1/4 top-0 h-[60%] w-[70%] rounded-full bg-accent/10 blur-[100px]" />
+        <div className="absolute -right-1/4 bottom-0 h-[50%] w-[60%] rounded-full bg-accent/5 blur-[90px]" />
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-12">
@@ -319,7 +319,7 @@ export function SpaceShooter404() {
         <div ref={containerRef} className="relative mx-auto w-full max-w-2xl flex-1">
           <canvas
             ref={canvasRef}
-            className="mx-auto block w-full max-w-2xl rounded-xl border border-slate-800 bg-slate-900 shadow-2xl shadow-indigo-950/50"
+            className="mx-auto block w-full max-w-2xl rounded border border-border bg-surface shadow-lg"
             aria-label="Space shooter mini-game"
           />
 
@@ -340,7 +340,7 @@ export function SpaceShooter404() {
               <button
                 type="button"
                 onClick={resetGame}
-                className="rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3 text-sm font-medium text-white shadow-lg shadow-indigo-500/30 transition hover:scale-[1.02] active:scale-[0.98]"
+                className="rounded border border-accent bg-accent px-6 py-3 text-sm font-medium text-on-accent transition hover:bg-accent-hover"
               >
                 Restart
               </button>
@@ -353,7 +353,7 @@ export function SpaceShooter404() {
             <button
               type="button"
               onClick={resetGame}
-              className="rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-8 py-3 text-sm font-medium text-white shadow-lg shadow-indigo-500/25 transition hover:scale-[1.02] active:scale-[0.98]"
+              className="rounded border border-accent bg-accent px-8 py-3 text-sm font-medium text-on-accent transition hover:bg-accent-hover"
             >
               Start Game
             </button>

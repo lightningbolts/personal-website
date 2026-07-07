@@ -2,29 +2,86 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-}
+@layer base {
+  :root {
+    color-scheme: light;
 
-.dark {
-  --background: #0f172a;
-  --foreground: #f8fafc;
-}
+    --background: #e8e4dc;
+    --foreground: #1e1b16;
+    --surface: #f4f1ea;
+    --surface-elevated: #faf8f4;
+    --panel: #ede9e1;
+    --muted: #5c574f;
+    --faint: #8a8378;
+    --accent: #6b4c35;
+    --accent-hover: #5a3f2c;
+    --on-accent: #faf8f4;
+    --on-accent-muted: #e8e2d8;
+    --on-accent-overlay: rgb(250 248 244 / 0.12);
+    --border: #cfc8bc;
+    --border-strong: #b5ada0;
+    --overlay: rgb(30 27 22 / 0.05);
+    --grid-line: rgb(30 27 22 / 0.055);
+    --grid-size: 28px;
+  }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-feature-settings: "rlig" 1, "calt" 1;
-  min-height: 100vh;
-  letter-spacing: 0.01em;
-}
+  .dark {
+    color-scheme: dark;
 
-/* Improved headings with serif font */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-playfair), Georgia, serif;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+    --background: #141210;
+    --foreground: #e8e4dc;
+    --surface: #1c1916;
+    --surface-elevated: #242019;
+    --panel: #1a1714;
+    --muted: #a39e94;
+    --faint: #6b655c;
+    --accent: #c4a882;
+    --accent-hover: #d4b892;
+    --on-accent: #1a1814;
+    --on-accent-muted: #3a3530;
+    --on-accent-overlay: rgb(26 24 20 / 0.12);
+    --border: #3a3530;
+    --border-strong: #4a443c;
+    --overlay: rgb(196 168 130 / 0.06);
+    --grid-line: rgb(232 228 220 / 0.045);
+    --grid-size: 28px;
+  }
+
+  body {
+    @apply overflow-x-hidden font-sans text-foreground antialiased;
+    background-color: var(--background);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+    background-attachment: fixed;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+    min-height: 100vh;
+    letter-spacing: 0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--panel);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+  }
 }
 
 @layer utilities {
@@ -33,40 +90,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Custom gradient animations */
-.gradient-bg {
-  background: linear-gradient(
-    -45deg,
-    #4f46e5,
-    #7c3aed,
-    #a855f7,
-    #6366f1
-  );
-  background-size: 400% 400%;
-  animation: gradient 15s ease infinite;
-}
-
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-/* Mobile-specific improvements */
 @media (max-width: 640px) {
-  /* Improve touch targets */
-  a, button {
-    min-height: 44px;
-    min-width: 44px;
-  }
-  
-  /* Better text rendering on small screens */
   body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -74,13 +98,12 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Prevent horizontal scroll on mobile */
-html, body {
+html,
+body {
   overflow-x: hidden;
   width: 100%;
 }
 
-/* Improve tap highlight on mobile */
 * {
-  -webkit-tap-highlight-color: rgba(99, 102, 241, 0.1);
+  -webkit-tap-highlight-color: rgb(107 76 53 / 0.1);
 }

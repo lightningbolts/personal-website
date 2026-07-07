@@ -51,6 +51,18 @@ export const projects: Project[] = [
         featured: true,
     },
     {
+        id: 'wheres-that-baseball',
+        title: "Where's That Baseball",
+        description: 'Live MLB games, 3D spray charts, and ballpark hit trajectories.',
+        longDescription:
+            'Live MLB slate with real-time game feeds, interactive 3D hit trajectories and spray charts per ballpark, team stat standings, and an ML engine for at-bat prediction—Next.js, Three.js, Supabase, and Go/Python pipelines.',
+        techStack: ['Next.js', 'TypeScript', 'Three.js', 'Supabase', 'Python', 'Go', 'Tailwind CSS'],
+        image: '/projects/wheres_that_baseball.png',
+        github: 'https://github.com/lightningbolts/wheres-that-baseball',
+        demo: 'https://mlb-atbat-predictor.vercel.app',
+        featured: true,
+    },
+    {
         id: 'statepulse',
         title: 'StatePulse',
         description: 'Interactive legislative tracking system. Powered by custom web scrapers, natural language processing, and a robust notification system to keep users informed of policy changes.',

@@ -2,7 +2,6 @@
 
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
 
 export function ThemeToggle() {
   const [mounted, setMounted] = useState(false)
@@ -17,16 +16,14 @@ export function ThemeToggle() {
   }
 
   return (
-    <motion.button
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.95 }}
+    <button
       onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-      className="rounded-lg p-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+      className="p-2 text-muted transition-colors hover:bg-panel hover:text-foreground"
       aria-label="Toggle theme"
     >
       {theme === 'dark' ? (
         <svg
-          className="h-5 w-5 text-slate-300"
+          className="h-5 w-5"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -40,7 +37,7 @@ export function ThemeToggle() {
         </svg>
       ) : (
         <svg
-          className="h-5 w-5 text-slate-600"
+          className="h-5 w-5"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -53,6 +50,6 @@ export function ThemeToggle() {
           />
         </svg>
       )}
-    </motion.button>
+    </button>
   )
 }

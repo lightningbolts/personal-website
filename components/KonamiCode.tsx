@@ -79,7 +79,7 @@ export function KonamiCode({ children }: { children: React.ReactNode }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-            className="pointer-events-none fixed bottom-24 left-1/2 z-[100] w-[min(90vw,22rem)] -translate-x-1/2 rounded-xl border border-indigo-500/40 bg-slate-900/95 px-4 py-3 text-center text-sm font-medium text-slate-100 shadow-xl shadow-indigo-500/20 backdrop-blur-md dark:border-indigo-400/30 dark:bg-slate-950/95"
+            className="pointer-events-none fixed bottom-24 left-1/2 z-[100] w-[min(90vw,22rem)] -translate-x-1/2 rounded border border-border bg-surface-elevated px-4 py-3 text-center text-sm font-medium text-foreground shadow-lg backdrop-blur-md"
           >
             Developer Mode Unlocked! 🚀
           </motion.div>

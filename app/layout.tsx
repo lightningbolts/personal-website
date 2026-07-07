@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Playfair_Display, Space_Grotesk } from 'next/font/google'
+import { Libre_Franklin, Newsreader } from 'next/font/google'
 import './globals.css'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
@@ -8,19 +8,17 @@ import { siteConfig } from '@/config/site'
 import { Providers } from './providers'
 import { Analytics } from "@vercel/analytics/next"
 
-// Modern sans-serif for body text - clean and readable
-const spaceGrotesk = Space_Grotesk({ 
+const libreFranklin = Libre_Franklin({
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  variable: '--font-libre-franklin',
   display: 'swap',
 })
 
-// Elegant serif for headings - sophisticated touch
-const playfair = Playfair_Display({ 
+const newsreader = Newsreader({
   subsets: ['latin'],
-  variable: '--font-playfair',
+  variable: '--font-newsreader',
   display: 'swap',
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700'],
 })
 
 export const viewport: Viewport = {
@@ -29,8 +27,8 @@ export const viewport: Viewport = {
   maximumScale: 5,
   userScalable: true,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0f172a' },
+    { media: '(prefers-color-scheme: light)', color: '#e8e4dc' },
+    { media: '(prefers-color-scheme: dark)', color: '#141210' },
   ],
 }
 
@@ -94,7 +92,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${spaceGrotesk.variable} ${playfair.variable} font-sans antialiased`}>
+      <body className={`${libreFranklin.variable} ${newsreader.variable} font-sans antialiased`}>
         <Providers>
           <KonamiCode>
             <div className="flex min-h-screen flex-col">

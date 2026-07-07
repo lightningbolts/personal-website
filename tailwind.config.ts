@@ -10,12 +10,25 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-space-grotesk)', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-playfair)', 'Georgia', 'serif'],
+        sans: ['var(--font-libre-franklin)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-newsreader)', 'Georgia', 'serif'],
       },
       colors: {
         background: 'var(--background)',
         foreground: 'var(--foreground)',
+        surface: 'var(--surface)',
+        'surface-elevated': 'var(--surface-elevated)',
+        panel: 'var(--panel)',
+        muted: 'var(--muted)',
+        faint: 'var(--faint)',
+        accent: 'var(--accent)',
+        'accent-hover': 'var(--accent-hover)',
+        'on-accent': 'var(--on-accent)',
+        'on-accent-muted': 'var(--on-accent-muted)',
+        'on-accent-overlay': 'var(--on-accent-overlay)',
+        border: 'var(--border)',
+        'border-strong': 'var(--border-strong)',
+        overlay: 'var(--overlay)',
       },
       spacing: {
         '18': '4.5rem',
@@ -25,6 +38,11 @@ const config: Config = {
       },
       letterSpacing: {
         'wider-xl': '0.15em',
+      },
+      borderRadius: {
+        DEFAULT: '0.1875rem',
+        sm: '0.125rem',
+        md: '0.25rem',
       },
       typography: {
         DEFAULT: {
@@ -47,9 +65,8 @@ const config: Config = {
         },
       },
       animation: {
-        'fade-in': 'fadeIn 0.6s ease-in-out',
-        'slide-up': 'slideUp 0.6s ease-out',
-        'gradient': 'gradient 8s linear infinite',
+        'fade-in': 'fadeIn 0.5s ease-out',
+        'slide-up': 'slideUp 0.5s ease-out',
       },
       keyframes: {
         fadeIn: {
@@ -57,18 +74,8 @@ const config: Config = {
           '100%': { opacity: '1' },
         },
         slideUp: {
-          '0%': { transform: 'translateY(20px)', opacity: '0' },
+          '0%': { transform: 'translateY(12px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },
-        },
-        gradient: {
-          '0%, 100%': {
-            'background-size': '200% 200%',
-            'background-position': 'left center',
-          },
-          '50%': {
-            'background-size': '200% 200%',
-            'background-position': 'right center',
-          },
         },
       },
     },

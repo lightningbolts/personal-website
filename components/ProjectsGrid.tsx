@@ -29,24 +29,24 @@ export function ProjectsGrid() {
   const pills = useMemo(() => [ALL, ...technologies], [technologies])
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-950">
+    <div className="min-h-screen">
       <div className="container mx-auto px-4 py-20 sm:px-6 sm:py-24 lg:py-32">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.4 }}
           className="mb-12 text-center sm:mb-16 lg:mb-20"
         >
-          <h1 className="mb-4 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:mb-6 sm:text-4xl md:text-5xl lg:text-6xl">
+          <h1 className="mb-4 font-serif text-3xl font-semibold tracking-tight text-foreground sm:mb-6 sm:text-4xl md:text-5xl lg:text-6xl">
             Projects
           </h1>
-          <p className="mx-auto max-w-3xl px-4 text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg lg:text-xl">
+          <p className="mx-auto max-w-3xl px-4 text-base leading-relaxed text-muted sm:text-lg lg:text-xl">
             A showcase of my technical work, from AI applications to full-stack systems!
           </p>
         </motion.div>
 
         <div className="mb-10 sm:mb-12">
-          <p className="mb-3 text-center text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 sm:text-left">
+          <p className="mb-3 text-center text-xs font-medium uppercase tracking-wider text-faint sm:text-left">
             Filter by technology
           </p>
           <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
@@ -57,10 +57,10 @@ export function ProjectsGrid() {
                   key={pill}
                   type="button"
                   onClick={() => setSelected(pill)}
-                  className={`shrink-0 rounded-full border-2 px-4 py-2 text-sm font-medium transition-all sm:px-5 sm:py-2.5 sm:text-base ${
+                  className={`shrink-0 rounded border px-4 py-2 text-sm font-medium transition-colors sm:px-5 sm:py-2.5 sm:text-base ${
                     isActive
-                      ? 'border-indigo-600 bg-indigo-600 text-white shadow-md shadow-indigo-500/25 dark:border-indigo-500 dark:bg-indigo-600'
-                      : 'border-slate-200 bg-white/80 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 dark:border-slate-600 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-indigo-300'
+                      ? 'border-accent bg-accent text-on-accent'
+                      : 'border-border bg-surface-elevated text-muted hover:border-border-strong hover:text-foreground'
                   }`}
                 >
                   {pill}
@@ -71,7 +71,7 @@ export function ProjectsGrid() {
         </div>
 
         {filteredProjects.length === 0 ? (
-          <p className="text-center text-slate-600 dark:text-slate-400">
+          <p className="text-center text-muted">
             No projects match this filter.
           </p>
         ) : (

@@ -5,10 +5,10 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+    <footer className="border-t border-border bg-surface/85 backdrop-blur-sm">
       <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8">
         <div className="flex flex-col items-center justify-between space-y-4 md:flex-row md:space-y-0">
-          <div className="text-center text-sm text-slate-600 dark:text-slate-400 md:text-left">
+          <div className="text-center text-sm text-muted md:text-left">
             © {currentYear} {siteConfig.name}. All rights reserved.
           </div>
 
@@ -17,7 +17,7 @@ export function Footer() {
               href={siteConfig.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+              className="text-muted transition-colors hover:text-accent"
               aria-label="GitHub"
             >
               <svg className="h-5 w-5 sm:h-6 sm:w-6" fill="currentColor" viewBox="0 0 24 24">
@@ -33,7 +33,7 @@ export function Footer() {
               href={siteConfig.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+              className="text-muted transition-colors hover:text-accent"
               aria-label="LinkedIn"
             >
               <svg className="h-5 w-5 sm:h-6 sm:w-6" fill="currentColor" viewBox="0 0 24 24">
@@ -43,7 +43,7 @@ export function Footer() {
 
             <Link
               href={siteConfig.links.email}
-              className="text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+              className="text-muted transition-colors hover:text-accent"
               aria-label="Email"
             >
               <svg
