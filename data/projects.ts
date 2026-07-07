@@ -59,7 +59,7 @@ export const projects: Project[] = [
         techStack: ['Next.js', 'TypeScript', 'Three.js', 'Supabase', 'Python', 'Go', 'Tailwind CSS'],
         image: '/projects/wheres_that_baseball.png',
         github: 'https://github.com/lightningbolts/wheres-that-baseball',
-        demo: 'https://mlb-atbat-predictor.vercel.app',
+        demo: 'https://wheresthatbaseball.vercel.app',
         featured: true,
     },
     {
