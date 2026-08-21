@@ -47,7 +47,7 @@ export const projects: Project[] = [
         ],
         image: '/projects/click_web.png',
         github: 'https://github.com/lightningbolts/click-web',
-        demo: 'https://click-web-delta.vercel.app',
+        demo: 'https://joinclick.co',
         featured: true,
     },
     {
