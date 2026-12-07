@@ -171,6 +171,13 @@ export function Navbar() {
               )
             })}
           </ul>
+          <Link
+            href="/projects"
+            aria-current={pathname === '/projects' ? 'page' : undefined}
+            className="label-mono whitespace-nowrap border border-border px-2.5 py-1 text-muted transition-colors hover:border-accent hover:text-foreground"
+          >
+            All projects
+          </Link>
           <MotionToggle />
           <ThemeToggle />
         </div>
@@ -240,7 +247,7 @@ export function Navbar() {
               ))}
               <li className="flex gap-4 py-4">
                 <Link href="/projects" onClick={() => setOpen(false)} className="label-mono text-muted">
-                  Archive
+                  All projects
                 </Link>
                 <Link href="/blog" onClick={() => setOpen(false)} className="label-mono text-muted">
                   Blog
