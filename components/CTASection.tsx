@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import { siteConfig } from '@/config/site'
 
 export function CTASection() {
   return (
@@ -32,7 +33,7 @@ export function CTASection() {
               </svg>
             </Link>
             <a
-              href="mailto:timberlake2025@gmail.com"
+              href={siteConfig.links.email}
               className="inline-flex w-full items-center justify-center gap-2 rounded border border-on-accent px-6 py-3 text-center font-medium text-on-accent transition-colors hover:bg-on-accent-overlay sm:w-auto sm:px-8 sm:py-4 lg:px-10"
             >
               <span>Get In Touch</span>

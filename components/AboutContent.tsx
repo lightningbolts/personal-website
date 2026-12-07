@@ -5,8 +5,8 @@ import { motion } from 'framer-motion'
 const education = [
   {
     institution: 'University of Washington',
-    degree: 'B.S. in Computer Science, D.A. to Paul G. Allen School',
-    period: '2025 - 2029',
+    degree: 'B.S. in Computer Science & Applied Mathematics · UW Interdisciplinary Honors Program',
+    period: '2025 - 2028',
     location: 'Seattle, WA',
   },
   {

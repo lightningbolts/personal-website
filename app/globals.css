@@ -3,57 +3,85 @@
 @tailwind utilities;
 
 @layer base {
+  /* Field Station tokens. "Day survey" (light) and "Night survey" (dark).
+     Every text color here is at least 4.5:1 on --background and --surface-elevated. */
   :root {
     color-scheme: light;
 
     --background: #e8e4dc;
-    --foreground: #1e1b16;
+    --foreground: #1e1f1a;
     --surface: #f4f1ea;
     --surface-elevated: #faf8f4;
-    --panel: #ede9e1;
-    --muted: #5c574f;
-    --faint: #8a8378;
-    --accent: #6b4c35;
-    --accent-hover: #5a3f2c;
+    --panel: #ece8df;
+    --muted: #4f5249;
+    --faint: #5f6258;
+    --accent: #3f5f3a;
+    --accent-hover: #334e2f;
     --on-accent: #faf8f4;
-    --on-accent-muted: #e8e2d8;
+    --on-accent-muted: #e3e8dc;
     --on-accent-overlay: rgb(250 248 244 / 0.12);
-    --border: #cfc8bc;
-    --border-strong: #b5ada0;
-    --overlay: rgb(30 27 22 / 0.05);
-    --grid-line: rgb(30 27 22 / 0.055);
+    --border: #cfcabd;
+    --border-strong: #b3ae9f;
+    --overlay: rgb(30 31 26 / 0.05);
+
+    /* Per-project accents */
+    --accent-moss: #3f5f3a;
+    --accent-glacier: #2b6674;
+    --accent-granite: #5b5850;
+    --accent-ember: #a24a26;
+    --accent-dusk: #46507a;
+
+    /* Survey grid: minor lines every 28px, a darker major line every 5th */
+    --grid-line: rgb(30 31 26 / 0.05);
+    --grid-line-major: rgb(30 31 26 / 0.09);
     --grid-size: 28px;
+    --contour: rgb(30 31 26 / 0.08);
   }
 
   .dark {
     color-scheme: dark;
 
-    --background: #141210;
-    --foreground: #e8e4dc;
-    --surface: #1c1916;
-    --surface-elevated: #242019;
-    --panel: #1a1714;
-    --muted: #a39e94;
-    --faint: #6b655c;
-    --accent: #c4a882;
-    --accent-hover: #d4b892;
-    --on-accent: #1a1814;
-    --on-accent-muted: #3a3530;
-    --on-accent-overlay: rgb(26 24 20 / 0.12);
-    --border: #3a3530;
-    --border-strong: #4a443c;
-    --overlay: rgb(196 168 130 / 0.06);
-    --grid-line: rgb(232 228 220 / 0.045);
+    --background: #0f1411;
+    --foreground: #e4e6dc;
+    --surface: #151b17;
+    --surface-elevated: #1c241f;
+    --panel: #131915;
+    --muted: #a7ad9f;
+    --faint: #8a9183;
+    --accent: #9cc48a;
+    --accent-hover: #b2d4a2;
+    --on-accent: #0f1411;
+    --on-accent-muted: #26322a;
+    --on-accent-overlay: rgb(15 20 17 / 0.12);
+    --border: #2c362f;
+    --border-strong: #3d4a41;
+    --overlay: rgb(156 196 138 / 0.06);
+
+    --accent-moss: #9cc48a;
+    --accent-glacier: #7cc3d1;
+    --accent-granite: #b3afa5;
+    --accent-ember: #e9875c;
+    --accent-dusk: #9aa6e0;
+
+    --grid-line: rgb(228 230 220 / 0.035);
+    --grid-line-major: rgb(228 230 220 / 0.07);
     --grid-size: 28px;
+    --contour: rgb(156 196 138 / 0.1);
   }
 
   body {
     @apply overflow-x-hidden font-sans text-foreground antialiased;
     background-color: var(--background);
     background-image:
+      linear-gradient(var(--grid-line-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line-major) 1px, transparent 1px),
       linear-gradient(var(--grid-line) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: var(--grid-size) var(--grid-size);
+    background-size:
+      calc(var(--grid-size) * 5) calc(var(--grid-size) * 5),
+      calc(var(--grid-size) * 5) calc(var(--grid-size) * 5),
+      var(--grid-size) var(--grid-size),
+      var(--grid-size) var(--grid-size);
     background-attachment: fixed;
     font-feature-settings: 'rlig' 1, 'calt' 1;
     min-height: 100vh;
@@ -69,6 +97,11 @@
     @apply font-serif;
     font-weight: 600;
     letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 
   ::-webkit-scrollbar {
@@ -88,6 +121,25 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  /* Small-caps monospace label used for section markers, dates, and readouts */
+  .label-mono {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Motion off (toggle or OS setting): stop CSS animations and smooth scrolling.
+   Framer Motion animations are handled separately by <MotionConfig>. */
+html[data-motion='off'] *,
+html[data-motion='off'] *::before,
+html[data-motion='off'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
 }
 
 @media (max-width: 640px) {
@@ -105,5 +157,5 @@ body {
 }
 
 * {
-  -webkit-tap-highlight-color: rgb(107 76 53 / 0.1);
+  -webkit-tap-highlight-color: rgb(63 95 58 / 0.12);
 }

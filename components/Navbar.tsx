@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ThemeToggle } from './ThemeToggle'
+import { ThemeToggle } from '@/components/ThemeToggle'
+import { MotionToggle } from '@/components/MotionToggle'
 import { useState } from 'react'
 
 const navItems = [
@@ -55,6 +56,7 @@ export function Navbar() {
               )}
             </Link>
           ))}
+          <MotionToggle />
           <ThemeToggle />
         </div>
 
@@ -116,6 +118,9 @@ export function Navbar() {
                     {item.name}
                   </Link>
                 ))}
+                <div className="px-4 pt-3">
+                  <MotionToggle />
+                </div>
               </div>
             </div>
           </motion.div>

@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "check-pii": "node scripts/check-pii.mjs",
+    "prebuild": "node scripts/check-pii.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",

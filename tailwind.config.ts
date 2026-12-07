@@ -12,6 +12,7 @@ const config: Config = {
       fontFamily: {
         sans: ['var(--font-libre-franklin)', 'system-ui', 'sans-serif'],
         serif: ['var(--font-newsreader)', 'Georgia', 'serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       colors: {
         background: 'var(--background)',
@@ -29,6 +30,11 @@ const config: Config = {
         border: 'var(--border)',
         'border-strong': 'var(--border-strong)',
         overlay: 'var(--overlay)',
+        moss: 'var(--accent-moss)',
+        glacier: 'var(--accent-glacier)',
+        granite: 'var(--accent-granite)',
+        ember: 'var(--accent-ember)',
+        dusk: 'var(--accent-dusk)',
       },
       spacing: {
         '18': '4.5rem',

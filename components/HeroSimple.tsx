@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { siteConfig } from '@/config/site'
 
 export function Hero() {
   return (
@@ -38,7 +39,7 @@ export function Hero() {
           </Link>
 
           <a
-            href="https://drive.google.com/file/d/1ngiq1iPajQNEImBeXHI88VnG40mBK1Sy/view?usp=sharing"
+            href={siteConfig.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 rounded border border-border-strong bg-surface-elevated px-10 py-4 font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
