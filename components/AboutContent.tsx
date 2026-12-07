@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { education, experience } from '@/data/experience'
 import { formatMonth } from '@/data/projects'
 import { Reveal } from '@/components/Reveal'
+import { BigTitle } from '@/components/home/BigTitle'
+import { DrawLine } from '@/components/motion/DrawLine'
 
 interface FieldGuideEntry {
   title: string
@@ -51,9 +53,7 @@ export function AboutContent() {
           <span aria-hidden className="h-px w-8 bg-border-strong" />
           <span>Readings · full story</span>
         </p>
-        <h1 className="mt-4 text-5xl tracking-tight sm:text-6xl lg:text-7xl">
-          About <em className="font-normal italic text-accent">me.</em>
-        </h1>
+        <BigTitle as="h1" id="about-title" lead="The full" emphasis="story." className="mt-6" />
         <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-muted sm:text-xl">
           <p>
             I&apos;m a Computer Science and Applied Mathematics student at the University of
@@ -70,7 +70,8 @@ export function AboutContent() {
 
       <section aria-labelledby="education-title" className="mt-20">
         <h2 id="education-title" className="label-mono mb-6 text-faint">Education</h2>
-        <ol className="relative ml-2 space-y-10 border-l border-border pl-8">
+        <ol className="relative ml-2 space-y-10 pl-8">
+          <DrawLine axis="y" className="absolute bottom-0 left-0 top-0 block w-px bg-accent" />
           {education.map((edu) => (
             <Reveal as="li" key={edu.institution} className="relative">
               <span aria-hidden className="absolute -left-[38px] top-2 h-[11px] w-[11px] rounded-full border-2 border-accent bg-background" />
@@ -88,13 +89,13 @@ export function AboutContent() {
         <h2 id="experience-title" className="label-mono mb-6 text-faint">Experience</h2>
         <ul className="divide-y divide-border border-y border-border">
           {experience.map((role) => (
-            <li key={role.id} className="grid gap-1 py-4 sm:grid-cols-12 sm:gap-6">
+            <Reveal as="li" key={role.id} x={40} y={0} className="grid gap-1 py-4 sm:grid-cols-12 sm:gap-6">
               <span className="label-mono text-faint sm:col-span-3">
                 {formatMonth(role.startDate)} – {role.endDate ? formatMonth(role.endDate) : 'Present'}
               </span>
               <span className="font-display text-xl font-semibold sm:col-span-5">{role.org}</span>
               <span className="text-muted sm:col-span-4">{role.title}</span>
-            </li>
+            </Reveal>
           ))}
         </ul>
         <Link href="/#trail-log" className="label-mono mt-4 inline-block text-accent hover:text-accent-hover">
@@ -122,11 +123,11 @@ export function AboutContent() {
       <section aria-labelledby="summit-title" className="mt-20">
         <h2 id="summit-title" className="label-mono mb-6 text-faint">Summit log · routes planned</h2>
         <ul className="grid gap-x-10 gap-y-3 md:grid-cols-2">
-          {routesPlanned.map((goal) => (
-            <li key={goal} className="flex items-start gap-3 border-b border-border pb-3">
+          {routesPlanned.map((goal, i) => (
+            <Reveal as="li" key={goal} delay={(i % 2) * 0.08 + Math.floor(i / 2) * 0.06} className="flex items-start gap-3 border-b border-border pb-3">
               <span aria-hidden className="mt-1 inline-block h-4 w-4 shrink-0 border border-border-strong" />
               <span className="leading-relaxed">{goal}</span>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </section>

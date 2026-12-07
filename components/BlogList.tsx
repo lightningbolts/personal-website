@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { format } from 'date-fns'
 import { useEffect, useMemo, useState } from 'react'
 import { Reveal } from '@/components/Reveal'
+import { BigTitle } from '@/components/home/BigTitle'
 
 export interface BlogPostMeta {
   slug: string
@@ -58,9 +59,7 @@ export function BlogList({ posts }: BlogListProps) {
         <span aria-hidden className="h-px w-8 bg-border-strong" />
         <span>Logbook · all entries</span>
       </p>
-      <h1 className="mt-4 text-5xl tracking-tight sm:text-6xl lg:text-7xl">
-        Field <em className="font-normal italic text-accent">notes.</em>
-      </h1>
+      <BigTitle as="h1" id="blog-title" lead="Field" emphasis="notes." className="mt-6" />
       <p className="mt-6 max-w-2xl text-lg text-muted">
         Notes on software, AI, and whatever else I&apos;m chewing on, restaurants included.
       </p>
@@ -95,7 +94,7 @@ export function BlogList({ posts }: BlogListProps) {
       ) : (
         <ol className="mt-8 border-t border-border">
           {filtered.map((post, i) => (
-            <Reveal as="li" key={post.slug} delay={Math.min(i, 6) * 0.04}>
+            <Reveal as="li" key={post.slug} delay={Math.min(i, 6) * 0.1} x={80} y={0}>
               <Link
                 href={`/blog/${post.slug}`}
                 className="group grid gap-2 border-b border-border py-7 transition-colors hover:bg-surface/60 sm:grid-cols-12 sm:gap-6 sm:px-2"

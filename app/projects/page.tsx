@@ -2,6 +2,8 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { accentVar, featuredProjects, projects } from '@/data/projects'
 import { ProjectsArchive } from '@/components/ProjectsArchive'
+import { BigTitle } from '@/components/home/BigTitle'
+import { Reveal } from '@/components/Reveal'
 
 export const metadata: Metadata = {
   title: 'Projects',
@@ -16,9 +18,7 @@ export default function ProjectsPage() {
         <span aria-hidden className="h-px w-8 bg-border-strong" />
         <span>Waypoints · archive</span>
       </p>
-      <h1 className="mt-4 text-5xl tracking-tight sm:text-6xl lg:text-7xl">
-        Field <em className="font-normal italic text-accent">log.</em>
-      </h1>
+      <BigTitle as="h1" id="projects-title" lead="The field" emphasis="log." className="mt-6" />
       <p className="mt-6 max-w-2xl text-lg text-muted">
         {projects.length} projects, newest first. Featured work has a full survey on the home page.
       </p>
@@ -26,11 +26,11 @@ export default function ProjectsPage() {
       <section aria-labelledby="featured-title" className="mt-14">
         <h2 id="featured-title" className="label-mono text-faint">Featured</h2>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {featuredProjects.map((p) => (
-            <li key={p.id}>
+          {featuredProjects.map((p, i) => (
+            <Reveal as="li" key={p.id} delay={i * 0.07} y={30}>
               <Link
                 href={`/projects/${p.id}`}
-                className="block h-full border border-border bg-surface-elevated p-4 transition-colors hover:border-border-strong"
+                className="block h-full rounded-xl border border-border bg-surface-elevated p-4 transition-all hover:-translate-y-1 hover:border-border-strong hover:shadow-lg"
                 style={{ borderTop: `3px solid ${accentVar[p.accent ?? 'moss']}` }}
               >
                 <span className="font-display text-xl font-semibold" style={{ color: accentVar[p.accent ?? 'moss'] }}>
@@ -38,7 +38,7 @@ export default function ProjectsPage() {
                 </span>
                 <span className="label-mono mt-1 block normal-case tracking-normal text-muted">{p.tagline}</span>
               </Link>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </section>

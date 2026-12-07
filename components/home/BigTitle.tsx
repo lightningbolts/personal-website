@@ -12,13 +12,15 @@ interface BigTitleProps {
   /** Rendered right after the big word (e.g. a blinking cursor) */
   suffix?: ReactNode
   className?: string
+  /** Heading level: h2 for home sections, h1 for page titles */
+  as?: 'h1' | 'h2'
 }
 
 // Section title: a small lead-in, then one huge word whose letters rise in, which drifts
 // sideways with scroll and has contour lines drawn under it.
-export function BigTitle({ id, lead, emphasis, suffix, className }: BigTitleProps) {
+export function BigTitle({ id, lead, emphasis, suffix, className, as: Tag = 'h2' }: BigTitleProps) {
   return (
-    <h2 id={id} className={className} aria-label={`${lead} ${emphasis}`}>
+    <Tag id={id} className={className} aria-label={`${lead} ${emphasis}`}>
       <span aria-hidden className="block text-2xl font-medium tracking-tight text-muted sm:text-3xl lg:text-4xl">
         <SplitReveal text={lead} stagger={0.02} />
       </span>
@@ -29,6 +31,6 @@ export function BigTitle({ id, lead, emphasis, suffix, className }: BigTitleProp
         </span>
       </ScrollDrift>
       <TopoUnderline className="mt-4 h-7 w-[min(100%,34rem)] text-accent" />
-    </h2>
+    </Tag>
   )
 }

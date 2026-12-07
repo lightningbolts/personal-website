@@ -6,6 +6,7 @@ import { Waypoints } from '@/components/home/Waypoints'
 import { DeepSurvey } from '@/components/explainers/DeepSurvey'
 import { Logbook } from '@/components/home/Logbook'
 import { Signal } from '@/components/home/Signal'
+import { SectionDepth } from '@/components/motion/SectionDepth'
 
 export default async function Home() {
   const posts = await getAllPosts()
@@ -18,6 +19,7 @@ export default async function Home() {
       <DeepSurvey />
       <Logbook posts={posts} />
       <Signal />
+      <SectionDepth />
     </>
   )
 }

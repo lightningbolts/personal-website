@@ -8,6 +8,9 @@ import { getExplainer } from '@/data/explainers'
 import { ArchitectureDiagram } from '@/components/ArchitectureDiagram'
 import { Readouts } from '@/components/SurveyCard'
 import { Explainer } from '@/components/explainers/Explainer'
+import { Reveal } from '@/components/Reveal'
+import { SplitReveal } from '@/components/motion/SplitReveal'
+import { TopoUnderline } from '@/components/motion/TopoUnderline'
 
 interface ProjectPageProps {
   params: Promise<{ id: string }>
@@ -55,9 +58,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {project.endDate ? ` – ${formatMonth(project.endDate)}` : project.startDate ? ' →' : ''}
             {study && ' · Case study'}
           </p>
-          <h1 className="mt-3 text-5xl tracking-tight sm:text-6xl" style={{ color: accent }}>
-            {project.title}
+          <h1 className="mt-4 text-6xl font-extrabold leading-[0.9] tracking-tighter sm:text-7xl lg:text-8xl" style={{ color: accent }}>
+            <SplitReveal text={project.title} onMount stagger={0.03} />
           </h1>
+          <div style={{ color: accent }}>
+            <TopoUnderline className="mt-4 h-6 w-[min(100%,28rem)]" />
+          </div>
           <p className="label-mono mt-3 normal-case tracking-normal text-foreground">{project.tagline}</p>
           {project.role && <p className="label-mono mt-1 text-muted">{project.role}</p>}
           <p className="mt-6 text-lg leading-relaxed text-muted">{project.longDescription}</p>
@@ -103,26 +109,29 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </div>
         </div>
         <div className="lg:col-span-5">
-          <div className="crop-marks">
-            <div className="relative aspect-[4/3] overflow-hidden border border-border bg-panel">
+          <Reveal y={40} delay={0.2} className="crop-marks">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-panel">
               <Image src={project.image} alt={`Screenshot of ${project.title}`} fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
             </div>
-          </div>
+          </Reveal>
         </div>
       </header>
 
       <div className="mt-16 space-y-16">
         {study && (
           <section aria-labelledby="problem">
+          <Reveal y={30}>
             <SectionLabel>
               <span id="problem">01 · Problem</span>
             </SectionLabel>
             <p className="max-w-3xl text-xl leading-relaxed">{study.problem}</p>
+          </Reveal>
           </section>
         )}
 
         {study && study.constraints.length > 0 && (
           <section aria-labelledby="constraints">
+          <Reveal y={30}>
             <SectionLabel>
               <span id="constraints">02 · Constraints</span>
             </SectionLabel>
@@ -134,28 +143,33 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 </li>
               ))}
             </ul>
+          </Reveal>
           </section>
         )}
 
         {project.architecture && (
           <section aria-labelledby="architecture">
+          <Reveal y={30}>
             <SectionLabel>
               <span id="architecture">{study ? '03 · ' : ''}Architecture</span>
             </SectionLabel>
             <div className="border border-border bg-surface-elevated p-4 sm:p-8">
               <ArchitectureDiagram architecture={project.architecture} title={`${project.title} architecture`} accent={accent} />
             </div>
+          </Reveal>
           </section>
         )}
 
         {study && study.decisions.length > 0 && (
           <section aria-labelledby="decisions">
+          <Reveal y={30}>
             <SectionLabel>
               <span id="decisions">04 · Key decisions</span>
             </SectionLabel>
             <ol className="grid gap-6 md:grid-cols-2">
               {study.decisions.map((d, i) => (
-                <li key={d.title} className="border-l-2 pl-5" style={{ borderColor: accent }}>
+                <Reveal as="li" key={d.title} delay={i * 0.08}>
+                  <div className="h-full border-l-2 pl-5" style={{ borderColor: accent }}>
                   <p className="label-mono" style={{ color: accent }}>
                     Decision {i + 1}
                   </p>
@@ -164,23 +178,28 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     <span className="label-mono mr-2 text-faint">Why</span>
                     {d.why}
                   </p>
-                </li>
+                  </div>
+                </Reveal>
               ))}
             </ol>
+          </Reveal>
           </section>
         )}
 
         {project.results && project.results.length > 0 && (
           <section aria-labelledby="results">
+          <Reveal y={30}>
             <SectionLabel>
               <span id="results">{study ? '05 · ' : ''}Results</span>
             </SectionLabel>
             <Readouts items={project.results} note={project.resultsNote} />
+          </Reveal>
           </section>
         )}
 
         {study && study.differently.length > 0 && (
           <section aria-labelledby="differently">
+          <Reveal y={30}>
             <SectionLabel>
               <span id="differently">06 · What I’d do differently</span>
             </SectionLabel>
@@ -189,11 +208,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <li key={d} className="leading-relaxed">{d}</li>
               ))}
             </ul>
+          </Reveal>
           </section>
         )}
 
         {project.builds && (
           <section aria-labelledby="builds">
+          <Reveal y={30}>
             <SectionLabel>
               <span id="builds">Builds</span>
             </SectionLabel>
@@ -210,19 +231,23 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 </div>
               ))}
             </div>
+          </Reveal>
           </section>
         )}
 
         {explainer && (
           <section aria-labelledby="walkthrough" className="border-t border-border pt-16">
+          <Reveal y={30}>
             <SectionLabel>
               <span id="walkthrough">Walkthrough</span>
             </SectionLabel>
             <Explainer explainer={explainer} showCaseStudyLink={false} />
+          </Reveal>
           </section>
         )}
 
         <section aria-labelledby="stack">
+          <Reveal y={30}>
           <SectionLabel>
             <span id="stack">Stack</span>
           </SectionLabel>
@@ -233,7 +258,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </li>
             ))}
           </ul>
-        </section>
+        </Reveal>
+          </section>
       </div>
     </article>
   )
