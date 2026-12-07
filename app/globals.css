@@ -3,57 +3,207 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  /* Field Station tokens. "Day survey" (light) and "Night survey" (dark).
+     Every text color here is at least 4.5:1 on --background and --surface-elevated. */
+  :root,
+  [data-tone='paper'] {
     color-scheme: light;
 
     --background: #e8e4dc;
-    --foreground: #1e1b16;
+    --foreground: #1e1f1a;
     --surface: #f4f1ea;
     --surface-elevated: #faf8f4;
-    --panel: #ede9e1;
-    --muted: #5c574f;
-    --faint: #8a8378;
-    --accent: #6b4c35;
-    --accent-hover: #5a3f2c;
+    --panel: #ece8df;
+    --muted: #4f5249;
+    --faint: #5f6258;
+    --accent: #3f5f3a;
+    --accent-hover: #334e2f;
     --on-accent: #faf8f4;
-    --on-accent-muted: #e8e2d8;
+    --on-accent-muted: #e3e8dc;
     --on-accent-overlay: rgb(250 248 244 / 0.12);
-    --border: #cfc8bc;
-    --border-strong: #b5ada0;
-    --overlay: rgb(30 27 22 / 0.05);
-    --grid-line: rgb(30 27 22 / 0.055);
+    --border: #cfcabd;
+    --border-strong: #b3ae9f;
+    --overlay: rgb(30 31 26 / 0.05);
+
+    /* Per-project accents */
+    --accent-moss: #3f5f3a;
+    --accent-glacier: #2b6674;
+    --accent-granite: #5b5850;
+    --accent-ember: #a24a26;
+    --accent-dusk: #46507a;
+
+    /* Survey grid: minor lines every 28px, a darker major line every 5th */
+    --grid-line: rgb(30 31 26 / 0.05);
+    --grid-line-major: rgb(30 31 26 / 0.09);
     --grid-size: 28px;
+    --contour: rgb(30 31 26 / 0.08);
   }
 
-  .dark {
+  .dark,
+  .dark[data-tone='paper'],
+  .dark [data-tone='paper'] {
     color-scheme: dark;
 
-    --background: #141210;
-    --foreground: #e8e4dc;
-    --surface: #1c1916;
-    --surface-elevated: #242019;
-    --panel: #1a1714;
-    --muted: #a39e94;
-    --faint: #6b655c;
-    --accent: #c4a882;
-    --accent-hover: #d4b892;
-    --on-accent: #1a1814;
-    --on-accent-muted: #3a3530;
-    --on-accent-overlay: rgb(26 24 20 / 0.12);
-    --border: #3a3530;
-    --border-strong: #4a443c;
-    --overlay: rgb(196 168 130 / 0.06);
-    --grid-line: rgb(232 228 220 / 0.045);
+    --background: #0f1411;
+    --foreground: #e4e6dc;
+    --surface: #151b17;
+    --surface-elevated: #1c241f;
+    --panel: #131915;
+    --muted: #a7ad9f;
+    --faint: #8a9183;
+    --accent: #9cc48a;
+    --accent-hover: #b2d4a2;
+    --on-accent: #0f1411;
+    --on-accent-muted: #26322a;
+    --on-accent-overlay: rgb(15 20 17 / 0.12);
+    --border: #2c362f;
+    --border-strong: #3d4a41;
+    --overlay: rgb(156 196 138 / 0.06);
+
+    --accent-moss: #9cc48a;
+    --accent-glacier: #7cc3d1;
+    --accent-granite: #b3afa5;
+    --accent-ember: #e9875c;
+    --accent-dusk: #9aa6e0;
+
+    --grid-line: rgb(228 230 220 / 0.035);
+    --grid-line-major: rgb(228 230 220 / 0.07);
     --grid-size: 28px;
+    --contour: rgb(156 196 138 / 0.1);
+  }
+
+  /* Section tones. The navbar sets html[data-tone] from the section in view, so the
+     whole page (nav included) shifts palette as you move between waypoints. */
+  html[data-tone='glacier'],
+  [data-tone='glacier'] {
+    --background: #d3dddc;
+    --surface: #e1e9e8;
+    --surface-elevated: #edf2f1;
+    --panel: #d9e2e1;
+    --muted: #3f4f50;
+    --faint: #4d5d5e;
+    --accent: #23606e;
+    --accent-hover: #1b4c58;
+    --border: #b4c4c3;
+    --border-strong: #96aaa9;
+    --grid-line: rgb(35 96 110 / 0.06);
+    --grid-line-major: rgb(35 96 110 / 0.1);
+  }
+  html.dark[data-tone='glacier'],
+  .dark [data-tone='glacier'] {
+    --background: #0d171a;
+    --surface: #122125;
+    --surface-elevated: #172a2f;
+    --panel: #0f1c1f;
+    --muted: #a3b3b4;
+    --faint: #879a9b;
+    --accent: #7cc3d1;
+    --accent-hover: #9dd4de;
+    --border: #22363b;
+    --border-strong: #31494f;
+    --grid-line: rgb(124 195 209 / 0.04);
+    --grid-line-major: rgb(124 195 209 / 0.08);
+  }
+  html[data-tone='sage'],
+  [data-tone='sage'] {
+    --background: #ccd5c1;
+    --surface: #dbe2d1;
+    --surface-elevated: #e8ede0;
+    --panel: #d3dbc8;
+    --muted: #434c3d;
+    --faint: #515a4a;
+    --accent: #36552f;
+    --accent-hover: #2a4425;
+    --border: #b1bca5;
+    --border-strong: #94a187;
+    --grid-line: rgb(54 85 47 / 0.06);
+    --grid-line-major: rgb(54 85 47 / 0.1);
+  }
+  html.dark[data-tone='sage'],
+  .dark [data-tone='sage'] {
+    --background: #10170f;
+    --surface: #162015;
+    --surface-elevated: #1c281a;
+    --panel: #131b12;
+    --accent: #a8cf94;
+    --border: #283626;
+    --border-strong: #384a35;
+  }
+  html[data-tone='night'],
+  [data-tone='night'] {
+    color-scheme: dark;
+    --background: #0b1210;
+    --foreground: #e6e8de;
+    --surface: #111a17;
+    --surface-elevated: #16211d;
+    --panel: #0f1714;
+    --muted: #a9b0a2;
+    --faint: #8b9386;
+    --accent: #a3cf8e;
+    --accent-hover: #bcdcab;
+    --on-accent: #0b1210;
+    --border: #253029;
+    --border-strong: #36443b;
+    --overlay: rgb(163 207 142 / 0.06);
+    --accent-moss: #a3cf8e;
+    --accent-glacier: #7cc3d1;
+    --accent-granite: #c2bdb1;
+    --accent-ember: #ee9064;
+    --accent-dusk: #a3aeea;
+    --grid-line: rgb(230 232 222 / 0.03);
+    --grid-line-major: rgb(230 232 222 / 0.06);
+    --contour: rgb(163 207 142 / 0.1);
+  }
+  html[data-tone='earth'],
+  [data-tone='earth'] {
+    color-scheme: dark;
+    --background: #18120d;
+    --foreground: #f0e6da;
+    --surface: #211912;
+    --surface-elevated: #2a2017;
+    --panel: #1d160f;
+    --muted: #bfae9c;
+    --faint: #a08f7d;
+    --accent: #ee9064;
+    --accent-hover: #f4a985;
+    --on-accent: #18120d;
+    --border: #3a2d22;
+    --border-strong: #4d3c2e;
+    --grid-line: rgb(240 230 218 / 0.03);
+    --grid-line-major: rgb(240 230 218 / 0.06);
+  }
+
+  section[data-tone] {
+    background-color: var(--background);
+    color: var(--foreground);
+    background-image:
+      linear-gradient(var(--grid-line-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line-major) 1px, transparent 1px),
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:
+      calc(var(--grid-size) * 5) calc(var(--grid-size) * 5),
+      calc(var(--grid-size) * 5) calc(var(--grid-size) * 5),
+      var(--grid-size) var(--grid-size),
+      var(--grid-size) var(--grid-size);
+    background-attachment: fixed;
+    border-color: var(--border);
   }
 
   body {
-    @apply overflow-x-hidden font-sans text-foreground antialiased;
+    @apply font-sans text-foreground antialiased;
     background-color: var(--background);
+    transition: background-color 700ms ease, color 400ms ease;
     background-image:
+      linear-gradient(var(--grid-line-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line-major) 1px, transparent 1px),
       linear-gradient(var(--grid-line) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: var(--grid-size) var(--grid-size);
+    background-size:
+      calc(var(--grid-size) * 5) calc(var(--grid-size) * 5),
+      calc(var(--grid-size) * 5) calc(var(--grid-size) * 5),
+      var(--grid-size) var(--grid-size),
+      var(--grid-size) var(--grid-size);
     background-attachment: fixed;
     font-feature-settings: 'rlig' 1, 'calt' 1;
     min-height: 100vh;
@@ -66,9 +216,18 @@
   h4,
   h5,
   h6 {
-    @apply font-serif;
+    @apply font-display;
     font-weight: 600;
     letter-spacing: -0.02em;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 
   ::-webkit-scrollbar {
@@ -88,6 +247,48 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  /* Small-caps monospace label used for section markers, dates, and readouts */
+  .label-mono {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Huge display words: section titles and the hero name */
+  .display-xl {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-size: clamp(4rem, 12vw, 10rem);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+    font-variation-settings: 'wdth' 112;
+  }
+  .display-hero {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-size: clamp(4.75rem, 14vw, 11.5rem);
+    font-weight: 800;
+    line-height: 0.84;
+    letter-spacing: -0.055em;
+    font-variation-settings: 'wdth' 112;
+  }
+  .label-mono.normal-case {
+    text-transform: none;
+  }
+  .label-mono.tracking-normal {
+    letter-spacing: 0;
+  }
+}
+
+/* Motion off (toggle or OS setting): stop CSS animations and smooth scrolling.
+   Framer Motion animations are handled separately by <MotionConfig>. */
+html[data-motion='off'] *,
+html[data-motion='off'] *::before,
+html[data-motion='off'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
 }
 
 @media (max-width: 640px) {
@@ -98,12 +299,153 @@
   }
 }
 
+/* clip (not hidden) so the body doesn't become a scroll container, which breaks sticky headers */
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
 }
 
 * {
-  -webkit-tap-highlight-color: rgb(107 76 53 / 0.1);
+  -webkit-tap-highlight-color: rgb(63 95 58 / 0.12);
+}
+
+/* ---------- Field Station components ---------- */
+
+/* Moving dashes along highlighted diagram edges ("data in transit") */
+.diagram-flow {
+  stroke-dasharray: 6 5;
+  animation: diagram-flow 1.1s linear infinite;
+}
+@keyframes diagram-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+html[data-motion='off'] .diagram-flow {
+  animation: none;
+}
+
+/* Faint topographic texture for cards and section backgrounds */
+.contour-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M-10 60c40-30 80 10 120-10s70-40 140-10'/%3E%3Cpath d='M-10 90c45-25 85 15 125-5s70-35 135-5'/%3E%3Cpath d='M-10 120c50-20 90 20 130 0s65-30 130 0'/%3E%3Cpath d='M-10 150c55-15 95 25 135 5s60-25 125 5'/%3E%3Cpath d='M-10 180c60-10 100 30 140 10s55-20 120 10'/%3E%3Cellipse cx='175' cy='45' rx='28' ry='14'/%3E%3Cellipse cx='175' cy='45' rx='14' ry='6'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+.contour-texture-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+}
+.dark .contour-texture-layer {
+  filter: invert(1);
+  opacity: 0.06;
+}
+
+/* Map-style crop marks around media frames */
+.crop-marks {
+  position: relative;
+}
+.crop-marks::before,
+.crop-marks::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--border-strong);
+  border-style: solid;
+  pointer-events: none;
+}
+.crop-marks::before {
+  top: -7px;
+  left: -7px;
+  border-width: 1px 0 0 1px;
+}
+.crop-marks::after {
+  bottom: -7px;
+  right: -7px;
+  border-width: 0 1px 1px 0;
+}
+
+/* Slow pulse for "current" beacons (trail log, live status) */
+.beacon {
+  position: relative;
+}
+.beacon::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1px solid currentColor;
+  animation: beacon 2.4s ease-out infinite;
+}
+@keyframes beacon {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+html[data-motion='off'] .beacon::after {
+  animation: none;
+  opacity: 0;
+}
+
+/* Blinking cursor after display headings */
+.cursor-blink {
+  animation: cursor-blink 1.1s steps(1) infinite;
+}
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+html[data-motion='off'] .cursor-blink {
+  animation: none;
+}
+
+/* Highlight from hovering a skill row */
+.skill-ping {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  transition: outline-color 0.2s;
+}
+
+/* Print: résumé and posts print as plain black-on-white pages. */
+@media print {
+  @page {
+    margin: 0.5in;
+  }
+  html,
+  html.dark {
+    --background: #ffffff;
+    --foreground: #111111;
+    --muted: #333333;
+    --faint: #555555;
+    --border: #cccccc;
+    --accent: #2f4a2b;
+    color-scheme: light;
+  }
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  a {
+    text-decoration: none !important;
+  }
+}
+
+/* Hero map: fade it under the text column so copy stays readable. */
+.hero-map-mask {
+  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.22), rgb(0 0 0 / 0.5));
+  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.22), rgb(0 0 0 / 0.5));
+}
+@media (min-width: 1024px) {
+  .hero-map-mask {
+    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.16) 0%, rgb(0 0 0 / 0.3) 34%, rgb(0 0 0 / 0.8) 62%, rgb(0 0 0 / 0.88) 100%);
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.16) 0%, rgb(0 0 0 / 0.3) 34%, rgb(0 0 0 / 0.8) 62%, rgb(0 0 0 / 0.88) 100%);
+  }
 }

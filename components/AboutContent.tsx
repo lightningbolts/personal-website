@@ -1,203 +1,136 @@
-'use client'
+import Link from 'next/link'
+import { education, experience } from '@/data/experience'
+import { formatMonth } from '@/data/projects'
+import { Reveal } from '@/components/Reveal'
+import { BigTitle } from '@/components/home/BigTitle'
+import { DrawLine } from '@/components/motion/DrawLine'
 
-import { motion } from 'framer-motion'
+interface FieldGuideEntry {
+  title: string
+  body: string
+  mark: string
+}
 
-const education = [
+const fieldGuide: FieldGuideEntry[] = [
   {
-    institution: 'University of Washington',
-    degree: 'B.S. in Computer Science, D.A. to Paul G. Allen School',
-    period: '2025 - 2029',
-    location: 'Seattle, WA',
+    title: 'Trails & running',
+    body: 'Easy miles on the road and track, and PNW trails whenever the forecast looks forgiving.',
+    mark: '▲',
   },
   {
-    institution: 'Inglemoor High School',
-    degree: 'SAT: 1570; IB Diploma (38/45); graduated with Summa Cum Laude honors; National Merit Finalist.',
-    period: '2021 - 2025',
-    location: 'Kenmore, WA',
-  }
-]
-
-const interests = [
-  {
-    title: 'Artificial Intelligence',
-    description: 'Machine learning, computer vision, and Markov decision processes',
-    icon: '🤖',
-  },
-  {
-    title: 'Applied Mathematics',
-    description: 'Optimization, calculus, and linear algebra',
-    icon: '📊',
-  },
-  {
-    title: 'Alto Saxophone',
-    description: 'Jazz improvisation and ensemble performance',
-    icon: '🎷',
-  },
-  {
-    title: 'Full-Stack Development',
-    description: 'Building scalable web applications with modern, data-driven frameworks',
-    icon: '💻',
-  },
-  {
-    title: 'Creative Coding',
-    description: 'Generative art and interactive visualizations',
-    icon: '🎨',
+    title: 'Alto saxophone',
+    body: 'Jazz improvisation and ensemble playing. I led Student Music Initiatives, a 100-volunteer group that raised $10,000+ through benefit concerts.',
+    mark: '♪',
   },
   {
     title: 'Baseball',
-    description:
-      'Seattle Mariners, advanced analytics, and history',
-    icon: '⚾',
+    body: 'Mariners fan, sabermetrics nerd, and the reason Where’s That Baseball exists.',
+    mark: '◆',
   },
   {
-    title: 'Running & hiking',
-    description:
-      'Trekking along the Pacific Northwest and beyond. Easy miles and beautiful trails',
-    icon: '🥾',
-  },
-  {
-    title: 'Science Fiction',
-    description: 'Exploring futuristic concepts and technologies through literature',
-    icon: '📚',
+    title: 'AI & applied math',
+    body: 'Machine learning, Markov decision processes, optimization, and linear algebra, plus building the RL environments that test AI agents.',
+    mark: '∑',
   },
 ]
 
-const goals = [
-  'Traveling to all seven continents and experiencing diverse cultures',
-  'Building human-centered systems that enhance creativity and productivity',
-  'Performing an Alto Saxophone concerto live with a full orchestra',
-  'Connecting with diverse friends and colleagues who share my passions',
-  'Attending a Mariners World Series in person',
-  'Developing scalable, impactful software that solves real-world problems',
-  'Learning Chinese and German to fluency',
+const routesPlanned = [
+  'Travel to all seven continents',
+  'Build human-centered systems that make people more creative and productive',
+  'Perform an alto saxophone concerto live with a full orchestra',
+  'Attend a Mariners World Series game in person',
+  'Ship scalable software that solves real-world problems',
+  'Learn Chinese and German to fluency',
+  'Keep meeting people who share these passions',
 ]
 
 export function AboutContent() {
   return (
-    <div className="min-h-screen">
-      <div className="container mx-auto px-4 py-20 sm:px-6 sm:py-24 lg:py-32">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-12 text-center sm:mb-16 lg:mb-20"
-        >
-          <h1 className="mb-4 font-serif text-3xl font-semibold tracking-tight text-foreground sm:mb-6 sm:text-4xl md:text-5xl lg:text-6xl">
-            About Me
-          </h1>
-          <p className="mx-auto max-w-3xl px-4 text-base leading-relaxed text-muted sm:text-lg lg:text-xl">
-            I&apos;m a Computer Science student at the University of Washington who loves building
-            technology that makes a difference. Away from the keyboard I follow baseball closely,
-            log miles on the road and track, and hike PNW trails whenever the forecast looks
-            forgiving.
+    <div className="container mx-auto px-4 py-20 sm:px-6 sm:py-24">
+      <Reveal>
+        <p className="label-mono flex items-center gap-3 text-faint">
+          <span className="text-accent">WPT 02</span>
+          <span aria-hidden className="h-px w-8 bg-border-strong" />
+          <span>Readings · full story</span>
+        </p>
+        <BigTitle as="h1" id="about-title" lead="The full" emphasis="story." className="mt-6" />
+        <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-muted sm:text-xl">
+          <p>
+            I&apos;m a Computer Science and Applied Mathematics student at the University of
+            Washington, in the Interdisciplinary Honors Program. I like technology that makes a
+            difference in the physical world: apps that bring people together in person, tools for
+            3D printers, and systems that keep track of what governments are doing.
           </p>
-        </motion.div>
+          <p>
+            Away from the keyboard I follow baseball closely, log miles on the road and track, and
+            hike PNW trails whenever the forecast looks forgiving.
+          </p>
+        </div>
+      </Reveal>
 
-        {/* Education */}
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="mb-16 sm:mb-20"
-        >
-          <h2 className="mb-8 font-serif text-2xl font-semibold tracking-tight text-foreground sm:mb-10 sm:text-3xl lg:text-4xl">
-            Education
-          </h2>
-          {education.map((edu, idx) => (
-            <div
-              key={edu.institution + edu.period + idx}
-              className="mb-4 rounded border border-border bg-surface-elevated p-6 sm:mb-6 sm:p-8 lg:p-10"
-            >
-              <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-6">
-                <div>
-                  <h3 className="font-serif text-xl font-semibold text-foreground sm:text-2xl lg:text-3xl">
-                    {edu.institution}
-                  </h3>
-                  <p className="mt-2 text-base text-accent sm:mt-3 sm:text-lg lg:text-xl">
-                    {edu.degree}
-                  </p>
-                  <p className="mt-1 text-sm text-muted sm:mt-2 sm:text-base lg:text-lg">
-                    {edu.location}
-                  </p>
-                </div>
-                <div className="text-base font-medium text-muted sm:text-lg lg:text-xl">
-                  {edu.period}
-                </div>
-              </div>
-            </div>
+      <section aria-labelledby="education-title" className="mt-20">
+        <h2 id="education-title" className="label-mono mb-6 text-faint">Education</h2>
+        <ol className="relative ml-2 space-y-10 pl-8">
+          <DrawLine axis="y" className="absolute bottom-0 left-0 top-0 block w-px bg-accent" />
+          {education.map((edu) => (
+            <Reveal as="li" key={edu.institution} className="relative">
+              <span aria-hidden className="absolute -left-[38px] top-2 h-[11px] w-[11px] rounded-full border-2 border-accent bg-background" />
+              <p className="label-mono text-accent">{edu.period}</p>
+              <h3 className="mt-1 text-3xl tracking-tight">{edu.institution}</h3>
+              <p className="mt-2 text-lg">{edu.degree}</p>
+              {edu.details && <p className="mt-1 text-muted">{edu.details}</p>}
+              <p className="label-mono mt-2 text-faint">{edu.location}</p>
+            </Reveal>
           ))}
-        </motion.section>
+        </ol>
+      </section>
 
-        {/* Interests */}
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="mb-16 sm:mb-20"
-        >
-          <h2 className="mb-8 font-serif text-2xl font-semibold tracking-tight text-foreground sm:mb-10 sm:text-3xl lg:text-4xl">
-            Interests & Passions!
-          </h2>
-          <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {interests.map((interest, index) => (
-              <motion.div
-                key={interest.title}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.3 + index * 0.08 }}
-                className="rounded border border-border bg-surface-elevated p-6 transition-colors hover:border-border-strong sm:p-8"
-              >
-                <div className="mb-4 text-4xl sm:mb-5 sm:text-5xl">{interest.icon}</div>
-                <h3 className="mb-2 font-serif text-lg font-semibold text-foreground sm:mb-3 sm:text-xl lg:text-2xl">
-                  {interest.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-muted sm:text-base">
-                  {interest.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.section>
+      <section aria-labelledby="experience-title" className="mt-20">
+        <h2 id="experience-title" className="label-mono mb-6 text-faint">Experience</h2>
+        <ul className="divide-y divide-border border-y border-border">
+          {experience.map((role) => (
+            <Reveal as="li" key={role.id} x={40} y={0} className="grid gap-1 py-4 sm:grid-cols-12 sm:gap-6">
+              <span className="label-mono text-faint sm:col-span-3">
+                {formatMonth(role.startDate)} – {role.endDate ? formatMonth(role.endDate) : 'Present'}
+              </span>
+              <span className="font-display text-xl font-semibold sm:col-span-5">{role.org}</span>
+              <span className="text-muted sm:col-span-4">{role.title}</span>
+            </Reveal>
+          ))}
+        </ul>
+        <Link href="/#trail-log" className="label-mono mt-4 inline-block text-accent hover:text-accent-hover">
+          Details in the trail log →
+        </Link>
+      </section>
 
-        {/* Goals */}
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-        >
-          <h2 className="mb-8 font-serif text-2xl font-semibold tracking-tight text-foreground sm:mb-10 sm:text-3xl lg:text-4xl">
-            Goals & Aspirations
-          </h2>
-          <div className="rounded border border-accent bg-accent p-6 sm:p-8 lg:p-10">
-            <ul className="space-y-4 sm:space-y-6">
-              {goals.map((goal, index) => (
-                <motion.li
-                  key={index}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.4, delay: 0.5 + index * 0.08 }}
-                  className="flex items-start text-on-accent"
-                >
-                  <svg
-                    className="mr-3 h-5 w-5 flex-shrink-0 text-on-accent-muted sm:mr-4 sm:h-6 sm:w-6 lg:h-7 lg:w-7"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                  <span className="text-sm leading-relaxed sm:text-base lg:text-lg xl:text-xl">{goal}</span>
-                </motion.li>
-              ))}
-            </ul>
-          </div>
-        </motion.section>
-      </div>
+      <section aria-labelledby="guide-title" className="mt-20">
+        <h2 id="guide-title" className="label-mono mb-6 text-faint">Field guide · off the keyboard</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {fieldGuide.map((entry, i) => (
+            <Reveal key={entry.title} delay={i * 0.05} className="relative overflow-hidden border border-border bg-surface-elevated p-6">
+              <div aria-hidden className="contour-texture contour-texture-layer" />
+              <span aria-hidden className="relative block font-mono text-2xl text-accent">
+                {entry.mark}
+              </span>
+              <h3 className="relative mt-4 text-2xl tracking-tight">{entry.title}</h3>
+              <p className="relative mt-2 leading-relaxed text-muted">{entry.body}</p>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-faint">Also: science fiction, creative coding, and generative art.</p>
+      </section>
+
+      <section aria-labelledby="summit-title" className="mt-20">
+        <h2 id="summit-title" className="label-mono mb-6 text-faint">Summit log · routes planned</h2>
+        <ul className="grid gap-x-10 gap-y-3 md:grid-cols-2">
+          {routesPlanned.map((goal, i) => (
+            <Reveal as="li" key={goal} delay={(i % 2) * 0.08 + Math.floor(i / 2) * 0.06} className="flex items-start gap-3 border-b border-border pb-3">
+              <span aria-hidden className="mt-1 inline-block h-4 w-4 shrink-0 border border-border-strong" />
+              <span className="leading-relaxed">{goal}</span>
+            </Reveal>
+          ))}
+        </ul>
+      </section>
     </div>
   )
 }
