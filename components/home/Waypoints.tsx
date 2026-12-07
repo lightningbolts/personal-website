@@ -25,10 +25,21 @@ export function Waypoints() {
           lead="Selected"
           emphasis="work."
         />
+        <p className="-mt-6 mb-12 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-muted sm:-mt-10">
+          <span>
+            {total} featured here, {projects.length} in all.
+          </span>
+          <Link href="/projects" className="text-accent underline underline-offset-4 hover:text-accent-hover">
+            Browse every project →
+          </Link>
+        </p>
         <CardDeck projects={featuredProjects} />
-        <div className="mt-12 flex justify-end">
-          <Link href="/projects" className="label-mono text-accent hover:text-accent-hover">
-            Full archive ({projects.length}) →
+        <div className="mt-12 flex justify-center sm:justify-end">
+          <Link
+            href="/projects"
+            className="label-mono inline-flex items-center gap-2 border border-accent px-5 py-3 text-accent transition-colors hover:bg-accent hover:text-on-accent"
+          >
+            See all {projects.length} projects →
           </Link>
         </div>
       </div>
