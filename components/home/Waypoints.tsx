@@ -11,7 +11,7 @@ export function Waypoints() {
       id="waypoints"
       data-waypoint="04"
       data-waypoint-name="Waypoints"
-      data-tone="mist"
+      data-tone="night"
       aria-labelledby="waypoints-title"
       className="scroll-mt-20 border-b border-border py-24 sm:py-32"
     >
@@ -24,11 +24,15 @@ export function Waypoints() {
           lead="Selected"
           emphasis="work."
         />
-        <div className="space-y-10 lg:space-y-14">
+        {/* A stacked deck: on large screens each card sticks a little lower than the last,
+            so scrolling deals the next card over the previous one. */}
+        <div className="space-y-8 lg:space-y-[18vh] lg:pb-[6vh]">
           {featuredProjects.map((project, index) => (
-            <Reveal key={project.id}>
-              <SurveyCard project={project} index={index} total={total} flip={index % 2 === 1} priority={index === 0} />
-            </Reveal>
+            <div key={project.id} className="lg:sticky" style={{ top: `calc(5.5rem + ${index * 1.1}rem)` }}>
+              <Reveal>
+                <SurveyCard project={project} index={index} total={total} flip={index % 2 === 1} priority={index === 0} />
+              </Reveal>
+            </div>
           ))}
         </div>
         <div className="mt-12 flex justify-end">

@@ -13,6 +13,7 @@ export function Logbook({ posts }: LogbookProps) {
     <section
       id="logbook"
       data-waypoint="06"
+      data-tone="paper"
       data-waypoint-name="Logbook"
       aria-labelledby="logbook-title"
       className="scroll-mt-20 border-b border-border py-24 sm:py-32"
@@ -29,7 +30,7 @@ export function Logbook({ posts }: LogbookProps) {
                   className="group grid gap-2 border-b border-border py-6 transition-colors hover:bg-surface/60 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-2"
                 >
                   <span className="label-mono text-faint sm:col-span-3">Log {date}</span>
-                  <span className="font-serif text-2xl tracking-tight text-foreground sm:col-span-7">{post.title}</span>
+                  <span className="font-display text-2xl tracking-tight text-foreground sm:col-span-7">{post.title}</span>
                   <span className="label-mono flex items-center justify-between gap-3 text-muted sm:col-span-2 sm:justify-end">
                     {post.readingTime}
                     <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>

@@ -290,7 +290,7 @@ export function SpaceShooter404() {
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-12">
         <header className="mb-6 text-center sm:mb-8">
           <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-cyan-400/90">Error 404</p>
-          <h1 className="mb-3 font-serif text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          <h1 className="mb-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             Lost in Space
           </h1>
           <p className="mx-auto max-w-lg text-sm leading-relaxed text-slate-400 sm:text-base">
@@ -333,7 +333,7 @@ export function SpaceShooter404() {
 
           {gameOver && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-xl bg-slate-950/80 backdrop-blur-sm">
-              <p className="font-serif text-2xl text-white">Game Over</p>
+              <p className="font-display text-2xl text-white">Game Over</p>
               <p className="text-slate-400">
                 Final score: <span className="font-mono text-cyan-400">{finalScore}</span>
               </p>

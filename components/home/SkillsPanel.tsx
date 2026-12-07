@@ -24,7 +24,7 @@ function ping(skillKey: string | null) {
 
 export function SkillsPanel({ rows }: SkillsPanelProps) {
   return (
-    <div className="overflow-x-auto border border-border bg-surface-elevated">
+    <div className="overflow-x-auto rounded-xl border border-border bg-surface-elevated">
       <table className="w-full min-w-[34rem] border-collapse text-left">
         <caption className="label-mono border-b border-border px-4 py-3 text-left text-faint">
           Instrument panel · skills and where they show up

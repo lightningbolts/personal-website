@@ -102,7 +102,7 @@ export function BlogList({ posts }: BlogListProps) {
               >
                 <span className="label-mono text-faint sm:col-span-3 sm:pt-2">Log {shortDate(post.date)}</span>
                 <span className="sm:col-span-7">
-                  <span className="block font-serif text-2xl tracking-tight text-foreground transition-colors group-hover:text-accent sm:text-3xl">
+                  <span className="block font-display text-2xl tracking-tight text-foreground transition-colors group-hover:text-accent sm:text-3xl">
                     {post.title}
                   </span>
                   {post.summary && <span className="mt-2 block leading-relaxed text-muted">{post.summary}</span>}

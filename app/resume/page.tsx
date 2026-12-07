@@ -52,7 +52,7 @@ export default function ResumePage() {
           {education.map((e) => (
             <li key={e.institution} className="grid gap-1 sm:grid-cols-[1fr_auto] sm:gap-6">
               <div>
-                <p className="font-serif text-xl font-semibold print:text-base">{e.institution}</p>
+                <p className="font-display text-xl font-semibold print:text-base">{e.institution}</p>
                 <p>{e.degree}</p>
                 {e.details && <p className="text-muted">{e.details}</p>}
               </div>
@@ -73,7 +73,7 @@ export default function ResumePage() {
             <li key={r.id} className="break-inside-avoid">
               <div className="grid gap-1 sm:grid-cols-[1fr_auto] sm:gap-6">
                 <p>
-                  <span className="font-serif text-xl font-semibold print:text-base">{r.org}</span>
+                  <span className="font-display text-xl font-semibold print:text-base">{r.org}</span>
                   <span className="text-muted"> · {r.title}</span>
                 </p>
                 <p className="label-mono text-faint sm:text-right">{period(r.startDate, r.endDate)} · {r.location}</p>
@@ -95,7 +95,7 @@ export default function ResumePage() {
             <li key={p.id} className="break-inside-avoid">
               <div className="grid gap-1 sm:grid-cols-[1fr_auto] sm:gap-6">
                 <p>
-                  <Link href={`/projects/${p.id}`} className="font-serif text-xl font-semibold hover:text-accent print:text-base">
+                  <Link href={`/projects/${p.id}`} className="font-display text-xl font-semibold hover:text-accent print:text-base">
                     {p.title}
                   </Link>
                   <span className="text-muted"> · {p.tagline}</span>

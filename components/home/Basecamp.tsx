@@ -3,7 +3,7 @@ import { siteConfig } from '@/config/site'
 import { telemetry } from '@/config/now'
 import { SignalLockText } from '@/components/SignalLockText'
 
-const ContourField = dynamic(() => import('@/components/ContourField').then((m) => m.ContourField))
+const GlyphTerrain = dynamic(() => import('@/components/GlyphTerrain').then((m) => m.GlyphTerrain))
 
 const buildWords = ['cross-platform apps', 'RL environments', '3D slicing tools', 'data pipelines']
 
@@ -12,15 +12,19 @@ export function Basecamp() {
     <section
       id="basecamp"
       data-waypoint="01"
+      data-tone="paper"
       data-waypoint-name="Basecamp"
       aria-labelledby="basecamp-title"
       className="relative overflow-hidden border-b border-border"
     >
-      <div className="container relative mx-auto grid min-h-[calc(100svh-5rem)] items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-20">
-        <div className="relative z-10 lg:col-span-7">
+      <div className="hero-map-mask absolute inset-0">
+        <GlyphTerrain />
+      </div>
+      <div className="container pointer-events-none relative mx-auto flex min-h-[calc(100svh-6.5rem)] items-center px-4 py-16 sm:px-6 lg:py-20">
+        <div className="pointer-events-auto relative z-10 max-w-3xl">
           <p className="label-mono text-muted">CS + Applied Math · University of Washington · Seattle</p>
 
-          <h1 id="basecamp-title" className="mt-6 text-7xl leading-[0.92] tracking-tight sm:text-8xl lg:text-[8.5rem]">
+          <h1 id="basecamp-title" className="display-hero mt-6">
             Kairui
             <br />
             Cheng<span className="text-accent">.</span>
@@ -42,7 +46,7 @@ export function Basecamp() {
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a
               href="#waypoints"
-              className="group inline-flex items-center gap-2 border border-accent bg-accent px-6 py-3 font-medium text-on-accent transition-colors hover:bg-accent-hover"
+              className="group inline-flex items-center gap-2 rounded-lg border border-accent bg-accent px-6 py-3.5 font-medium text-on-accent shadow-[0_6px_20px_-8px_var(--accent)] transition-colors hover:bg-accent-hover"
             >
               Explore the work
               <span aria-hidden className="transition-transform group-hover:translate-y-0.5">
@@ -64,12 +68,9 @@ export function Basecamp() {
           </div>
         </div>
 
-        <div className="pointer-events-auto absolute inset-0 opacity-25 lg:relative lg:inset-auto lg:col-span-5 lg:h-[34rem] lg:opacity-100">
-          <ContourField />
-        </div>
       </div>
 
-      <div className="border-t border-border bg-surface/70 backdrop-blur-sm">
+      <div className="relative border-t border-border bg-surface/80 backdrop-blur-sm">
         <dl className="container mx-auto flex flex-wrap gap-x-8 gap-y-2 px-4 py-3 sm:px-6">
           {telemetry.map((item) => (
             <div key={item.label} className="label-mono flex gap-2">

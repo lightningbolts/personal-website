@@ -72,7 +72,7 @@ export function ProjectsArchive({ projects }: ProjectsArchiveProps) {
               <tr key={p.id} className="border-t border-border align-top transition-colors hover:bg-panel">
                 <td className="label-mono whitespace-nowrap px-4 py-4 text-faint">{formatMonth(p.startDate) || '—'}</td>
                 <th scope="row" className="px-4 py-4 font-normal">
-                  <Link href={`/projects/${p.id}`} className="font-serif text-lg font-semibold text-foreground hover:text-accent">
+                  <Link href={`/projects/${p.id}`} className="font-display text-lg font-semibold text-foreground hover:text-accent">
                     {p.title}
                   </Link>
                   {p.featured && <span className="label-mono ml-2 text-accent">◆</span>}

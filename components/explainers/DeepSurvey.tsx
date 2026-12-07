@@ -36,6 +36,7 @@ export function DeepSurvey() {
     <section
       id="survey"
       data-waypoint="05"
+      data-tone="sage"
       data-waypoint-name="Deep survey"
       aria-labelledby="survey-title"
       className="relative scroll-mt-20 border-b border-border py-24 sm:py-32"
@@ -50,8 +51,9 @@ export function DeepSurvey() {
             <span aria-hidden>·</span>
             <span>{explainers.length} expeditions</span>
           </p>
-          <h2 id="survey-title" className="mt-4 text-5xl leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-            How it <em className="font-normal italic text-accent">works.</em>
+          <h2 id="survey-title" className="mt-6">
+            <span className="block text-2xl font-medium tracking-tight text-muted sm:text-3xl lg:text-4xl">How it</span>
+            <span className="display-xl mt-1 block text-accent">works.</span>
           </h2>
         </Reveal>
 

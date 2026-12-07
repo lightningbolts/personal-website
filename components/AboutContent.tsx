@@ -92,7 +92,7 @@ export function AboutContent() {
               <span className="label-mono text-faint sm:col-span-3">
                 {formatMonth(role.startDate)} – {role.endDate ? formatMonth(role.endDate) : 'Present'}
               </span>
-              <span className="font-serif text-xl font-semibold sm:col-span-5">{role.org}</span>
+              <span className="font-display text-xl font-semibold sm:col-span-5">{role.org}</span>
               <span className="text-muted sm:col-span-4">{role.title}</span>
             </li>
           ))}

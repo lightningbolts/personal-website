@@ -33,7 +33,7 @@ export default function ProjectsPage() {
                 className="block h-full border border-border bg-surface-elevated p-4 transition-colors hover:border-border-strong"
                 style={{ borderTop: `3px solid ${accentVar[p.accent ?? 'moss']}` }}
               >
-                <span className="font-serif text-xl font-semibold" style={{ color: accentVar[p.accent ?? 'moss'] }}>
+                <span className="font-display text-xl font-semibold" style={{ color: accentVar[p.accent ?? 'moss'] }}>
                   {p.title}
                 </span>
                 <span className="label-mono mt-1 block normal-case tracking-normal text-muted">{p.tagline}</span>

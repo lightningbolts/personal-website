@@ -26,8 +26,9 @@ export function SectionHeader({ waypoint, name, meta, lead, emphasis, id, align 
           </>
         )}
       </p>
-      <h2 id={id} className="mt-4 text-5xl leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-        {lead} <em className="font-serif font-normal italic text-accent">{emphasis}</em>
+      <h2 id={id} className="mt-6">
+        <span className="block text-2xl font-medium tracking-tight text-muted sm:text-3xl lg:text-4xl">{lead}</span>
+        <span className="display-xl mt-1 block text-accent">{emphasis}</span>
       </h2>
     </Reveal>
   )

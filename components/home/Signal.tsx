@@ -19,14 +19,14 @@ export function Signal() {
   ]
 
   return (
-    // The contact section always uses the night palette ("deep forest").
+    // The contact section always uses the dark "earth" palette (see data-tone in globals.css).
     <section
       id="signal"
       data-waypoint="07"
       data-waypoint-name="Signal"
-      data-tone="forest"
+      data-tone="earth"
       aria-labelledby="signal-title"
-      className="dark scroll-mt-20 bg-background py-24 text-foreground sm:py-32"
+      className="scroll-mt-20 py-24 sm:py-32"
     >
       <div className="container mx-auto grid gap-14 px-4 sm:px-6 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
@@ -35,10 +35,11 @@ export function Signal() {
             <span aria-hidden className="h-px w-8 bg-border-strong" />
             <span>Signal</span>
           </p>
-          <h2 id="signal-title" className="mt-4 text-6xl leading-[1.02] tracking-tight sm:text-7xl">
-            <em className="font-normal italic">Open a</em>
-            <br />
-            channel<span className="cursor-blink text-accent">_</span>
+          <h2 id="signal-title" className="mt-6">
+            <span className="block text-2xl font-medium tracking-tight text-muted sm:text-3xl lg:text-4xl">Open a</span>
+            <span className="display-xl mt-1 block text-accent">
+              channel<span className="cursor-blink">_</span>
+            </span>
           </h2>
           {availability && <p className="mt-6 max-w-sm text-lg text-muted">{availability}</p>}
         </Reveal>

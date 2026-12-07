@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { JetBrains_Mono, Libre_Franklin, Newsreader } from 'next/font/google'
+import { Archivo, JetBrains_Mono, Libre_Franklin } from 'next/font/google'
 import './globals.css'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
@@ -15,11 +15,11 @@ const libreFranklin = Libre_Franklin({
   display: 'swap',
 })
 
-const newsreader = Newsreader({
+const archivo = Archivo({
   subsets: ['latin'],
-  variable: '--font-newsreader',
+  variable: '--font-display',
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
+  axes: ['wdth'],
 })
 
 const jetbrainsMono = JetBrains_Mono({
@@ -102,7 +102,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: motionInitScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       </head>
-      <body className={`${libreFranklin.variable} ${newsreader.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+      <body className={`${libreFranklin.variable} ${archivo.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
         <Providers>
           <KonamiCode>
             <a

@@ -11,6 +11,7 @@ export function Readings() {
     <section
       id="readings"
       data-waypoint="02"
+      data-tone="glacier"
       data-waypoint-name="Readings"
       aria-labelledby="readings-title"
       className="scroll-mt-20 border-b border-border py-24 sm:py-32"
@@ -18,7 +19,7 @@ export function Readings() {
       <div className="container mx-auto px-4 sm:px-6">
         <SectionHeader id="readings-title" waypoint="02" name="Field readings" lead="Follow the" emphasis="signal." />
 
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <Reveal className="space-y-5 text-lg leading-relaxed text-muted lg:col-span-5">
             <p>
               I&apos;m a Computer Science and Applied Math student at the University of Washington.
@@ -36,7 +37,7 @@ export function Readings() {
             </Link>
           </Reveal>
 
-          <Reveal className="lg:col-span-7" delay={0.1}>
+          <Reveal className="min-w-0 lg:col-span-7" delay={0.1}>
             <SkillsPanel rows={rows} />
           </Reveal>
         </div>

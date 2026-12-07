@@ -18,7 +18,7 @@ interface BlogPostProps {
 }
 
 const proseClasses =
-  'prose prose-stone prose-base max-w-none dark:prose-invert sm:prose-lg prose-headings:font-serif prose-headings:tracking-tight prose-a:text-accent prose-a:underline-offset-4 hover:prose-a:text-accent-hover prose-img:rounded-none prose-pre:m-0 prose-pre:bg-transparent prose-pre:p-0 prose-code:before:content-none prose-code:after:content-none dark:prose-pre:bg-transparent [&_figure[data-rehype-pretty-code-figure]]:my-6 [&_figure[data-rehype-pretty-code-figure]]:overflow-hidden [&_figure[data-rehype-pretty-code-figure]]:border [&_figure[data-rehype-pretty-code-figure]]:border-border [&_figure[data-rehype-pretty-code-figure]]:bg-panel [&_figure[data-rehype-pretty-code-figure]_pre]:m-0 [&_figure[data-rehype-pretty-code-figure]_pre]:bg-transparent [&_figure[data-rehype-pretty-code-figure]_pre]:p-4 [&_pre]:overflow-x-auto [&_pre_code]:bg-transparent [&_pre_code]:text-[length:inherit]'
+  'prose prose-stone prose-base max-w-none dark:prose-invert sm:prose-lg prose-headings:font-display prose-headings:tracking-tight prose-a:text-accent prose-a:underline-offset-4 hover:prose-a:text-accent-hover prose-img:rounded-none prose-pre:m-0 prose-pre:bg-transparent prose-pre:p-0 prose-code:before:content-none prose-code:after:content-none dark:prose-pre:bg-transparent [&_figure[data-rehype-pretty-code-figure]]:my-6 [&_figure[data-rehype-pretty-code-figure]]:overflow-hidden [&_figure[data-rehype-pretty-code-figure]]:border [&_figure[data-rehype-pretty-code-figure]]:border-border [&_figure[data-rehype-pretty-code-figure]]:bg-panel [&_figure[data-rehype-pretty-code-figure]_pre]:m-0 [&_figure[data-rehype-pretty-code-figure]_pre]:bg-transparent [&_figure[data-rehype-pretty-code-figure]_pre]:p-4 [&_pre]:overflow-x-auto [&_pre_code]:bg-transparent [&_pre_code]:text-[length:inherit]'
 
 export function BlogPost({ post, toc, newer, older, children }: BlogPostProps) {
   const showToc = toc.length >= 2
@@ -70,7 +70,7 @@ export function BlogPost({ post, toc, newer, older, children }: BlogPostProps) {
           {older ? (
             <Link href={`/blog/${older.slug}`} className="group border border-border p-5 transition-colors hover:border-border-strong">
               <span className="label-mono text-faint">← Older entry</span>
-              <span className="mt-2 block font-serif text-xl tracking-tight group-hover:text-accent">{older.title}</span>
+              <span className="mt-2 block font-display text-xl tracking-tight group-hover:text-accent">{older.title}</span>
             </Link>
           ) : (
             <span />
@@ -78,7 +78,7 @@ export function BlogPost({ post, toc, newer, older, children }: BlogPostProps) {
           {newer && (
             <Link href={`/blog/${newer.slug}`} className="group border border-border p-5 text-right transition-colors hover:border-border-strong">
               <span className="label-mono text-faint">Newer entry →</span>
-              <span className="mt-2 block font-serif text-xl tracking-tight group-hover:text-accent">{newer.title}</span>
+              <span className="mt-2 block font-display text-xl tracking-tight group-hover:text-accent">{newer.title}</span>
             </Link>
           )}
         </nav>

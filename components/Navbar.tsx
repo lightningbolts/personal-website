@@ -37,11 +37,6 @@ function routeLabel(pathname: string): string {
   return 'Off map'
 }
 
-const TONES: Record<string, { light: string; dark: string }> = {
-  mist: { light: '#e2e3dc', dark: '#121915' },
-  forest: { light: '#0f1411', dark: '#0b0f0d' },
-}
-
 export function Navbar() {
   const pathname = usePathname()
   const isHome = pathname === '/'
@@ -75,7 +70,7 @@ export function Navbar() {
   // Current waypoint + section background tone (home page only).
   useEffect(() => {
     const root = document.documentElement
-    root.style.removeProperty('--section-bg')
+    delete root.dataset.tone
     if (!isHome) return
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-waypoint]'))
     const visible = new Map<HTMLElement, number>()
@@ -93,19 +88,15 @@ export function Navbar() {
         if (!best) return
         const el = best as HTMLElement
         setCurrent({ num: el.dataset.waypoint ?? '', name: el.dataset.waypointName ?? '' })
-        const tone = el.dataset.tone ? TONES[el.dataset.tone] : undefined
-        if (tone) {
-          root.style.setProperty('--section-bg', root.classList.contains('dark') ? tone.dark : tone.light)
-        } else {
-          root.style.removeProperty('--section-bg')
-        }
+        if (el.dataset.tone) root.dataset.tone = el.dataset.tone
+        else delete root.dataset.tone
       },
       { threshold: [0, 0.15, 0.3, 0.5, 0.75, 1], rootMargin: '-20% 0px -40% 0px' },
     )
     sections.forEach((s) => observer.observe(s))
     return () => {
       observer.disconnect()
-      root.style.removeProperty('--section-bg')
+      delete root.dataset.tone
     }
   }, [isHome])
 

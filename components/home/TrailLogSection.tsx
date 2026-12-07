@@ -7,6 +7,7 @@ export function TrailLogSection() {
     <section
       id="trail-log"
       data-waypoint="03"
+      data-tone="paper"
       data-waypoint-name="Trail log"
       aria-labelledby="trail-log-title"
       className="scroll-mt-20 border-b border-border py-24 sm:py-32"

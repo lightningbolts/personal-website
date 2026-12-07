@@ -52,7 +52,7 @@ export function Explainer({ explainer, showCaseStudyLink = true }: ExplainerProp
     <div>
       <h3 className="max-w-3xl text-3xl leading-tight tracking-tight sm:text-4xl">{explainer.question}</h3>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-12">
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <div className="border border-border bg-surface-elevated p-4 sm:p-6 lg:sticky lg:top-28">
             <p className="label-mono mb-4 flex justify-between text-faint">

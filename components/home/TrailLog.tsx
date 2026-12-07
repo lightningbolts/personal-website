@@ -33,7 +33,7 @@ export function TrailLog({ roles }: TrailLogProps) {
               className={`absolute -left-[5px] top-2 block h-[11px] w-[11px] rounded-full border-2 border-accent bg-background ${current ? 'beacon text-accent' : ''}`}
             />
             <Reveal>
-              <div className="grid gap-4 lg:grid-cols-12 lg:gap-10">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-10">
                 <div className="lg:col-span-4">
                   <p className="label-mono text-accent">
                     {formatMonth(role.startDate)} – {role.endDate ? formatMonth(role.endDate) : 'Present'}

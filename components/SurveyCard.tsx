@@ -140,83 +140,77 @@ export function SurveyCard({ project, index, total, flip, priority }: SurveyCard
       id={`project-${project.id}`}
       data-skills={project.skills.join(' ')}
       aria-labelledby={`project-${project.id}-title`}
-      className="relative scroll-mt-28 overflow-hidden border border-border bg-surface-elevated shadow-[0_1px_0_var(--border)]"
-      style={{ borderTop: `3px solid ${accent}` }}
+      className="relative grid scroll-mt-28 overflow-hidden rounded-2xl border border-border bg-surface-elevated shadow-[0_-18px_50px_-20px_rgb(0_0_0/0.55)] lg:h-[min(46rem,calc(100svh-8rem))] lg:grid-cols-12"
     >
-      <div aria-hidden className="contour-texture contour-texture-layer" />
-      <div className={`relative grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10`}>
-        <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <span className="label-mono text-faint">
-              WPT 04.{index + 1} <span aria-hidden>·</span> <span className="sr-only">entry </span>
-              {number}
-            </span>
-            <span className="label-mono text-faint">
-              {formatMonth(project.startDate)}
-              {project.endDate ? ` – ${formatMonth(project.endDate)}` : ' →'}
-            </span>
-          </div>
+      <span aria-hidden className="absolute inset-x-0 top-0 z-10 h-1" style={{ backgroundColor: accent }} />
+      <div className={`relative min-h-0 p-6 sm:p-8 lg:col-span-7 lg:overflow-y-auto lg:p-10 ${flip ? 'lg:order-2' : ''}`}>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <span className="label-mono text-faint">
+            <span className="sr-only">entry </span>
+            {number}
+          </span>
+          <span className="label-mono text-faint">
+            {formatMonth(project.startDate)}
+            {project.endDate ? ` – ${formatMonth(project.endDate)}` : ' →'}
+          </span>
+        </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <h3 id={`project-${project.id}-title`} className="text-3xl tracking-tight sm:text-4xl" style={{ color: accent }}>
-              {project.title}
-            </h3>
-            {project.flagship && (
-              <span className="label-mono border px-2 py-0.5" style={{ borderColor: accent, color: accent }}>
-                ◆ Flagship
-              </span>
-            )}
-          </div>
-          <p className="label-mono mt-2 normal-case tracking-normal text-foreground">{project.tagline}</p>
-          {project.role && <p className="label-mono mt-1 text-muted">{project.role}</p>}
-          {predecessor && (
-            <p className="label-mono mt-2 text-muted">
-              v1{' '}
-              <a href={predecessor.demo ?? predecessor.github} className="underline underline-offset-4 hover:text-foreground">
-                {predecessor.title}
-              </a>{' '}
-              <span aria-hidden>→</span> v2 {project.title}
-            </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <h3 id={`project-${project.id}-title`} className="text-4xl tracking-tight sm:text-5xl" style={{ color: accent }}>
+            {project.title}
+          </h3>
+          {project.flagship && (
+            <span className="label-mono rounded-full border px-2.5 py-0.5" style={{ borderColor: accent, color: accent }}>
+              ◆ Flagship
+            </span>
           )}
+        </div>
+        <p className="label-mono mt-3 normal-case tracking-normal text-foreground">{project.tagline}</p>
+        {project.role && <p className="label-mono mt-1 text-muted">{project.role}</p>}
+        {predecessor && (
+          <p className="label-mono mt-2 text-muted">
+            v1{' '}
+            <a href={predecessor.demo ?? predecessor.github} className="underline underline-offset-4 hover:text-foreground">
+              {predecessor.title}
+            </a>{' '}
+            <span aria-hidden>→</span> v2 {project.title}
+          </p>
+        )}
 
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-            {project.github && <ExternalLink href={project.github}>Source</ExternalLink>}
-            {project.demo && <ExternalLink href={project.demo}>Live</ExternalLink>}
-            {project.caseStudy && (
-              <Link
-                href={`/projects/${project.id}`}
-                className="label-mono text-muted underline decoration-border underline-offset-4 hover:text-foreground"
-              >
-                Case study →
-              </Link>
-            )}
-          </div>
-
-          <Tabs
-            className="mt-6 border-t border-border pt-5"
-            panelClassName="mt-5"
-            label={`${project.title} details`}
-            items={items}
-            value={tab}
-            onChange={setTab}
-            accent={accent}
-          />
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+          {project.github && <ExternalLink href={project.github}>Source</ExternalLink>}
+          {project.demo && <ExternalLink href={project.demo}>Live</ExternalLink>}
+          {project.caseStudy && (
+            <Link
+              href={`/projects/${project.id}`}
+              className="label-mono text-muted underline decoration-border underline-offset-4 hover:text-foreground"
+            >
+              Case study →
+            </Link>
+          )}
         </div>
 
-        <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
-          <div className="crop-marks lg:sticky lg:top-32">
-            <div className="relative aspect-[4/3] overflow-hidden border border-border bg-panel">
-              <Image
-                src={project.image}
-                alt={`Screenshot of ${project.title}`}
-                fill
-                priority={priority}
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </div>
+        <Tabs
+          className="mt-6 border-t border-border pt-5"
+          panelClassName="mt-5"
+          label={`${project.title} details`}
+          items={items}
+          value={tab}
+          onChange={setTab}
+          accent={accent}
+        />
+      </div>
+
+      <div className={`relative h-64 min-h-0 sm:h-80 lg:col-span-5 lg:h-full ${flip ? 'lg:order-1' : ''}`}>
+        <Image
+          src={project.image}
+          alt={`Screenshot of ${project.title}`}
+          fill
+          priority={priority}
+          sizes="(max-width: 1024px) 100vw, 40vw"
+          className="object-cover"
+        />
+        <div aria-hidden className="absolute inset-0 ring-1 ring-inset ring-black/10" />
       </div>
     </article>
   )
