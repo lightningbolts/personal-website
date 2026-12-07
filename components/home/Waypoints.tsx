@@ -22,8 +22,8 @@ export function Waypoints() {
           waypoint="04"
           name="Waypoints"
           meta={`${String(total).padStart(2, '0')} logged`}
-          lead="Selected"
-          emphasis="work."
+          lead="Marked on the"
+          emphasis="map."
         />
         <p className="-mt-6 mb-12 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-muted sm:-mt-10">
           <span>

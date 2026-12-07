@@ -72,7 +72,7 @@ export function CardDeck({ projects }: CardDeckProps) {
         >
           <div className="will-change-transform">
             <Reveal y={60}>
-              <SurveyCard project={project} index={index} total={projects.length} flip={index % 2 === 1} priority={index === 0} />
+              <SurveyCard project={project} flip={index % 2 === 1} priority={index === 0} />
             </Reveal>
           </div>
         </div>

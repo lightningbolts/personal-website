@@ -1,13 +1,10 @@
 import dynamic from 'next/dynamic'
 import { siteConfig } from '@/config/site'
 import { telemetry } from '@/config/now'
-import { SignalLockText } from '@/components/SignalLockText'
 import { SplitReveal } from '@/components/motion/SplitReveal'
 import { HeroMotion } from '@/components/home/HeroMotion'
 
 const GlyphTerrain = dynamic(() => import('@/components/GlyphTerrain').then((m) => m.GlyphTerrain))
-
-const buildWords = ['cross-platform apps', 'RL environments', '3D slicing tools', 'data pipelines']
 
 export function Basecamp() {
   return (
@@ -22,25 +19,21 @@ export function Basecamp() {
       <HeroMotion map={<GlyphTerrain />}>
       <div className="container pointer-events-none relative mx-auto flex min-h-[calc(100svh-6.5rem)] items-center px-4 py-16 sm:px-6 lg:py-20">
         <div className="pointer-events-auto relative z-10 max-w-3xl">
-          <p className="label-mono text-muted">CS + Applied Math · University of Washington · Seattle</p>
+          <p className="label-mono flex flex-wrap items-center gap-x-3 gap-y-1 text-muted">
+            <span className="text-accent">▲ Station KC-01</span>
+            <span aria-hidden className="h-px w-8 bg-border-strong" />
+            <span>CS + Applied Math · University of Washington</span>
+          </p>
 
           <h1 id="basecamp-title" className="display-hero mt-6" aria-label="Kairui Cheng">
             <SplitReveal text="Kairui" onMount delay={0.15} stagger={0.05} />
             <br />
-            <SplitReveal text="Cheng" onMount delay={0.4} stagger={0.05} />
-            <span aria-hidden className="text-accent">
-              <SplitReveal text="." onMount delay={0.75} />
+            <span className="text-accent">
+              <SplitReveal text="Cheng" onMount delay={0.4} stagger={0.05} />
             </span>
           </h1>
 
-          <p className="mt-8 font-mono text-base text-foreground sm:text-lg">
-            <span className="text-accent" aria-hidden>
-              ▸{' '}
-            </span>
-            I build <SignalLockText words={buildWords} className="font-medium text-accent" />
-          </p>
-
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+          <p className="mt-10 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
             I build software where the real world meets the screen: phones that know you&apos;re in
             the same room, toolpaths for 3D printers, and environments that test frontier AI agents.
             Away from the keyboard I&apos;m usually on a PNW trail.
@@ -48,13 +41,17 @@ export function Basecamp() {
 
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a
-              href="#waypoints"
-              className="group inline-flex items-center gap-2 rounded-lg border border-accent bg-accent px-6 py-3.5 font-medium text-on-accent shadow-[0_6px_20px_-8px_var(--accent)] transition-colors hover:bg-accent-hover"
+              href="#readings"
+              className="group label-mono inline-flex items-center gap-3 border border-accent px-5 py-3.5 text-accent transition-colors hover:bg-accent hover:text-on-accent"
             >
-              Explore the work
-              <span aria-hidden className="transition-transform group-hover:translate-y-0.5">
-                ↓
+              <span aria-hidden>▲</span>
+              Start at the trailhead
+              <span aria-hidden className="transition-transform group-hover:translate-x-1">
+                →
               </span>
+            </a>
+            <a href="#waypoints" className="label-mono text-muted underline decoration-border underline-offset-4 hover:text-foreground">
+              Skip to projects
             </a>
             <a href="/resume" className="label-mono text-muted underline decoration-border underline-offset-4 hover:text-foreground">
               Résumé
