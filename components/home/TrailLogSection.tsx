@@ -1,4 +1,5 @@
 import { experience } from '@/data/experience'
+import { RidgeSeam } from '@/components/motion/RidgeSeam'
 import { SectionHeader } from '@/components/home/SectionHeader'
 import { TrailLog } from '@/components/home/TrailLog'
 
@@ -10,8 +11,9 @@ export function TrailLogSection() {
       data-tone="paper"
       data-waypoint-name="Trail log"
       aria-labelledby="trail-log-title"
-      className="scroll-mt-20 border-b border-border py-24 sm:py-32"
+      className="relative scroll-mt-20 border-b border-border py-24 sm:py-32"
     >
+      <RidgeSeam seed={2} />
       <div className="container mx-auto px-4 sm:px-6">
         <SectionHeader
           id="trail-log-title"

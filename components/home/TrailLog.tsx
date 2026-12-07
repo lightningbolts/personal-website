@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useScroll } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import type { Role } from '@/data/experience'
 import { formatMonth, getProject } from '@/data/projects'
@@ -15,6 +15,7 @@ interface TrailLogProps {
 export function TrailLog({ roles }: TrailLogProps) {
   const ref = useRef<HTMLOListElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 60%'] })
+  const hikerTop = useTransform(scrollYProgress, (v) => `calc(0.5rem + ${(v * 100).toFixed(2)}% - ${(v * 0.5).toFixed(3)}rem)`)
 
   return (
     <ol ref={ref} className="relative ml-2 space-y-14 sm:ml-4">
@@ -24,6 +25,17 @@ export function TrailLog({ roles }: TrailLogProps) {
         className="absolute bottom-0 left-0 top-2 w-px origin-top bg-accent"
         style={{ scaleY: scrollYProgress }}
       />
+      {/* The hiker: rides the tip of the drawn trail */}
+      <motion.span
+        aria-hidden
+        className="absolute left-0 z-10 -translate-x-1/2 -translate-y-1/2"
+        style={{ top: hikerTop }}
+      >
+        <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-accent text-[11px] text-on-accent shadow-[0_0_0_6px_var(--background)]">
+          ▲
+          <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-30" />
+        </span>
+      </motion.span>
       {roles.map((role) => {
         const current = !role.endDate
         return (
@@ -32,7 +44,7 @@ export function TrailLog({ roles }: TrailLogProps) {
               aria-hidden
               className={`absolute -left-[5px] top-2 block h-[11px] w-[11px] rounded-full border-2 border-accent bg-background ${current ? 'beacon text-accent' : ''}`}
             />
-            <Reveal>
+            <Reveal x={48} y={0}>
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-10">
                 <div className="lg:col-span-4">
                   <p className="label-mono text-accent">

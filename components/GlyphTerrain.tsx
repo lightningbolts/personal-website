@@ -402,8 +402,19 @@ export function GlyphTerrain() {
       const t = animate ? (now - t0) / 1000 : 0
       const { cols, cw, cells, water, trail, h } = map
 
+      // Intro: the survey scans the map in from the west, then draws the route.
+      const since = animate ? now - t0 : Infinity
+      const scan = 1 - Math.pow(1 - Math.min(1, since / 1700), 3)
+      const route = Math.min(1, Math.max(0, (since - 1300) / 1700))
+
       ctx.setTransform(1, 0, 0, 1, 0, 0)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.save()
+      if (scan < 1) {
+        ctx.beginPath()
+        ctx.rect(0, 0, scan * canvas.width, canvas.height)
+        ctx.clip()
+      }
       ctx.drawImage(staticLayer, 0, 0)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.font = font
@@ -440,12 +451,30 @@ export function GlyphTerrain() {
         ctx.ellipse(cx, cy, r * 1.4, r * 0.7, 0, 0, Math.PI * 2)
         ctx.fill()
       }
+      ctx.restore()
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.font = font
+      ctx.textBaseline = 'top'
+
+      if (scan < 1) {
+        const sx = scan * width
+        const glow = ctx.createLinearGradient(sx - 90, 0, sx, 0)
+        glow.addColorStop(0, 'rgba(0,0,0,0)')
+        glow.addColorStop(1, palette.trail)
+        ctx.globalAlpha = 0.35
+        ctx.fillStyle = glow
+        ctx.fillRect(sx - 90, 0, 90, height)
+        ctx.globalAlpha = 1
+        ctx.fillStyle = palette.trail
+        ctx.fillRect(sx - 1, 0, 2, height)
+      }
 
       // Trail, marching from trailhead to summit
-      if (trail.length > 1) {
+      const shownTrail = Math.floor(trail.length * route)
+      if (shownTrail > 1) {
         ctx.save()
         ctx.beginPath()
-        for (let n = 0; n < trail.length; n++) {
+        for (let n = 0; n < shownTrail; n++) {
           const k = trail[n]
           const px = (k % cols) * cw + cw / 2
           const py = ((k / cols) | 0) * LINE + LINE / 2
@@ -464,6 +493,16 @@ export function GlyphTerrain() {
         ctx.stroke()
         ctx.restore()
         ctx.globalAlpha = 1
+        const st = map.start
+        const tx = (st % cols) * cw
+        const ty = ((st / cols) | 0) * LINE
+        ctx.font = font
+        ctx.fillStyle = palette.trail
+        ctx.fillText('○', tx, ty + 1)
+        label(ctx, palette, 'TRAILHEAD', tx, ty, false)
+        ctx.font = font
+      }
+      if (route >= 1 && trail.length > 1) {
         const s = map.summit
         const sx = (s % cols) * cw
         const sy = ((s / cols) | 0) * LINE
@@ -472,13 +511,6 @@ export function GlyphTerrain() {
         ctx.fillText('▲', sx - 2, sy - 2)
         ctx.font = font
         label(ctx, palette, `SUMMIT · ${fmtElev(h[s])}`, sx, sy, sx > width * 0.8)
-        const st = map.start
-        const tx = (st % cols) * cw
-        const ty = ((st / cols) | 0) * LINE
-        ctx.font = font
-        ctx.fillStyle = palette.trail
-        ctx.fillText('○', tx, ty + 1)
-        label(ctx, palette, 'TRAILHEAD', tx, ty, false)
         ctx.font = font
       }
 

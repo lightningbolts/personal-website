@@ -7,6 +7,8 @@ import { accentVar } from '@/data/projects'
 import { Explainer } from '@/components/explainers/Explainer'
 import { Tabs } from '@/components/Tabs'
 import { Reveal } from '@/components/Reveal'
+import { BigTitle } from '@/components/home/BigTitle'
+import { RidgeSeam } from '@/components/motion/RidgeSeam'
 
 export function DeepSurvey() {
   const [active, setActive] = useState<ExplainerId>('click')
@@ -41,6 +43,7 @@ export function DeepSurvey() {
       aria-labelledby="survey-title"
       className="relative scroll-mt-20 border-b border-border py-24 sm:py-32"
     >
+      <RidgeSeam seed={5} />
       <div aria-hidden className="contour-texture contour-texture-layer" />
       <div className="container relative mx-auto px-4 sm:px-6">
         <Reveal className="mb-12">
@@ -51,10 +54,7 @@ export function DeepSurvey() {
             <span aria-hidden>·</span>
             <span>{explainers.length} expeditions</span>
           </p>
-          <h2 id="survey-title" className="mt-6">
-            <span className="block text-2xl font-medium tracking-tight text-muted sm:text-3xl lg:text-4xl">How it</span>
-            <span className="display-xl mt-1 block text-accent">works.</span>
-          </h2>
+          <BigTitle id="survey-title" lead="How it" emphasis="works." className="mt-6" />
         </Reveal>
 
         <Tabs

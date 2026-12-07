@@ -1,4 +1,5 @@
 import { Reveal } from '@/components/Reveal'
+import { BigTitle } from '@/components/home/BigTitle'
 
 interface SectionHeaderProps {
   waypoint: string
@@ -26,10 +27,7 @@ export function SectionHeader({ waypoint, name, meta, lead, emphasis, id, align 
           </>
         )}
       </p>
-      <h2 id={id} className="mt-6">
-        <span className="block text-2xl font-medium tracking-tight text-muted sm:text-3xl lg:text-4xl">{lead}</span>
-        <span className="display-xl mt-1 block text-accent">{emphasis}</span>
-      </h2>
+      <BigTitle id={id} lead={lead} emphasis={emphasis} className="mt-6" />
     </Reveal>
   )
 }

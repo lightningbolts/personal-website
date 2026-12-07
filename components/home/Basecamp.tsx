@@ -2,6 +2,8 @@ import dynamic from 'next/dynamic'
 import { siteConfig } from '@/config/site'
 import { telemetry } from '@/config/now'
 import { SignalLockText } from '@/components/SignalLockText'
+import { SplitReveal } from '@/components/motion/SplitReveal'
+import { HeroMotion } from '@/components/home/HeroMotion'
 
 const GlyphTerrain = dynamic(() => import('@/components/GlyphTerrain').then((m) => m.GlyphTerrain))
 
@@ -17,17 +19,18 @@ export function Basecamp() {
       aria-labelledby="basecamp-title"
       className="relative overflow-hidden border-b border-border"
     >
-      <div className="hero-map-mask absolute inset-0">
-        <GlyphTerrain />
-      </div>
+      <HeroMotion map={<GlyphTerrain />}>
       <div className="container pointer-events-none relative mx-auto flex min-h-[calc(100svh-6.5rem)] items-center px-4 py-16 sm:px-6 lg:py-20">
         <div className="pointer-events-auto relative z-10 max-w-3xl">
           <p className="label-mono text-muted">CS + Applied Math · University of Washington · Seattle</p>
 
-          <h1 id="basecamp-title" className="display-hero mt-6">
-            Kairui
+          <h1 id="basecamp-title" className="display-hero mt-6" aria-label="Kairui Cheng">
+            <SplitReveal text="Kairui" onMount delay={0.15} stagger={0.05} />
             <br />
-            Cheng<span className="text-accent">.</span>
+            <SplitReveal text="Cheng" onMount delay={0.4} stagger={0.05} />
+            <span aria-hidden className="text-accent">
+              <SplitReveal text="." onMount delay={0.75} />
+            </span>
           </h1>
 
           <p className="mt-8 font-mono text-base text-foreground sm:text-lg">
@@ -69,6 +72,8 @@ export function Basecamp() {
         </div>
 
       </div>
+
+      </HeroMotion>
 
       <div className="relative border-t border-border bg-surface/80 backdrop-blur-sm">
         <dl className="container mx-auto flex flex-wrap gap-x-8 gap-y-2 px-4 py-3 sm:px-6">

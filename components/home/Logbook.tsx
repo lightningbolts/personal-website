@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { RidgeSeam } from '@/components/motion/RidgeSeam'
 import { format } from 'date-fns'
 import type { BlogPost } from '@/lib/blog'
 import { SectionHeader } from '@/components/home/SectionHeader'
@@ -16,15 +17,16 @@ export function Logbook({ posts }: LogbookProps) {
       data-tone="paper"
       data-waypoint-name="Logbook"
       aria-labelledby="logbook-title"
-      className="scroll-mt-20 border-b border-border py-24 sm:py-32"
+      className="relative scroll-mt-20 border-b border-border py-24 sm:py-32"
     >
+      <RidgeSeam seed={6} />
       <div className="container mx-auto px-4 sm:px-6">
         <SectionHeader id="logbook-title" waypoint="06" name="Logbook" lead="Field" emphasis="notes." />
         <ol className="border-t border-border">
           {posts.slice(0, 3).map((post, i) => {
             const date = post.date ? format(new Date(post.date), 'yyyy-MM-dd') : ''
             return (
-              <Reveal as="li" key={post.slug} delay={i * 0.05}>
+              <Reveal as="li" key={post.slug} delay={i * 0.12} x={80} y={0}>
                 <Link
                   href={`/blog/${post.slug}`}
                   className="group grid gap-2 border-b border-border py-6 transition-colors hover:bg-surface/60 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-2"

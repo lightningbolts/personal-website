@@ -1,11 +1,14 @@
 'use client'
 
 import Image from 'next/image'
+import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { useState } from 'react'
 import type { Project } from '@/data/projects'
 import { ArchitectureDiagram } from '@/components/ArchitectureDiagram'
 import { Tabs } from '@/components/Tabs'
+import { CountUp } from '@/components/motion/CountUp'
+import { useMotionOn } from '@/components/motion/useMotionOn'
 import type { TabItem } from '@/components/Tabs'
 import { accentVar, formatMonth, getProject } from '@/data/projects'
 
@@ -40,7 +43,9 @@ export function Readouts({ items, note }: { items: { label: string; value: strin
         {items.map((item) => (
           <div key={item.label} className="bg-surface-elevated px-3 py-3">
             <dt className="label-mono text-faint">{item.label}</dt>
-            <dd className="mt-1 font-mono text-base font-medium text-foreground">{item.value}</dd>
+            <dd className="mt-1 font-mono text-base font-medium text-foreground">
+              <CountUp value={item.value} />
+            </dd>
           </div>
         ))}
       </dl>
@@ -49,6 +54,7 @@ export function Readouts({ items, note }: { items: { label: string; value: strin
 }
 
 export function SurveyCard({ project, index, total, flip, priority }: SurveyCardProps) {
+  const motionOn = useMotionOn()
   const [tab, setTab] = useState('overview')
   const [build, setBuild] = useState(project.builds?.[0]?.platform ?? '')
   const accent = accentVar[project.accent ?? 'moss']
@@ -201,17 +207,31 @@ export function SurveyCard({ project, index, total, flip, priority }: SurveyCard
         />
       </div>
 
-      <div className={`relative h-64 min-h-0 sm:h-80 lg:col-span-5 lg:h-full ${flip ? 'lg:order-1' : ''}`}>
-        <Image
-          src={project.image}
-          alt={`Screenshot of ${project.title}`}
-          fill
-          priority={priority}
-          sizes="(max-width: 1024px) 100vw, 40vw"
-          className="object-cover"
-        />
+      <motion.div
+        className={`relative h-64 min-h-0 sm:h-80 lg:col-span-5 lg:h-full ${flip ? 'lg:order-1' : ''}`}
+        initial={motionOn ? 'hidden' : false}
+        whileInView="shown"
+        viewport={{ once: true, amount: 0.3 }}
+      >
+        {/* The screenshot "develops": wiped up from the bottom while it settles from a zoom. */}
+        <motion.div
+          className="absolute inset-0"
+          variants={{
+            hidden: { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.18 },
+            shown: { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] } },
+          }}
+        >
+          <Image
+            src={project.image}
+            alt={`Screenshot of ${project.title}`}
+            fill
+            priority={priority}
+            sizes="(max-width: 1024px) 100vw, 40vw"
+            className="object-cover"
+          />
+        </motion.div>
         <div aria-hidden className="absolute inset-0 ring-1 ring-inset ring-black/10" />
-      </div>
+      </motion.div>
     </article>
   )
 }
