@@ -1,11 +1,14 @@
 import type { Metadata } from 'next'
+import { getAllPosts } from '@/lib/blog'
 import { BlogList } from '@/components/BlogList'
 
 export const metadata: Metadata = {
   title: 'Blog',
-  description: 'Thoughts on AI, software development, and creative technology.',
+  description: 'Field notes from Kairui Cheng on software, AI, and creative technology.',
 }
 
-export default function BlogPage() {
-  return <BlogList />
+export default async function BlogPage() {
+  const posts = await getAllPosts()
+  const meta = posts.map(({ slug, title, date, summary, readingTime, tags }) => ({ slug, title, date, summary, readingTime, tags }))
+  return <BlogList posts={meta} />
 }

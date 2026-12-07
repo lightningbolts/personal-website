@@ -27,6 +27,22 @@ function normalizeTags(frontmatterTags: unknown): string[] {
   return []
 }
 
+// Frontmatter dates are calendar days. gray-matter turns unquoted YYYY-MM-DD into a UTC
+// Date, and `new Date('YYYY-MM-DD')` is UTC too; formatting either in a US time zone
+// shows the previous day. Rebuild the date at local midnight instead.
+function parsePostDate(value: unknown): Date | null {
+  if (!value) return null
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime())
+      ? null
+      : new Date(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate())
+  }
+  const str = String(value)
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str)
+  const d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(str)
+  return Number.isNaN(d.getTime()) ? null : d
+}
+
 const postsDirectory = path.join(process.cwd(), 'content/blog')
 
 // Calculate reading time (average 200 words per minute)
@@ -53,9 +69,8 @@ export async function getAllPosts(): Promise<BlogPost[]> {
       const fileContents = fs.readFileSync(fullPath, 'utf8')
       const { data, content } = matter(fileContents)
 
-      const dateObj = data.date ? new Date(data.date) : null
-      const sortTime =
-        dateObj && !Number.isNaN(dateObj.getTime()) ? dateObj.getTime() : 0
+      const dateObj = parsePostDate(data.date)
+      const sortTime = dateObj ? dateObj.getTime() : 0
 
       return {
         slug,
@@ -83,7 +98,10 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
     return {
       slug,
       title: data.title || 'Untitled',
-      date: data.date ? format(new Date(data.date), 'MMMM dd, yyyy') : '',
+      date: (() => {
+        const d = parsePostDate(data.date)
+        return d ? format(d, 'MMMM dd, yyyy') : ''
+      })(),
       summary: data.summary || '',
       content,
       readingTime: calculateReadingTime(content),

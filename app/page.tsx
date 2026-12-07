@@ -1,13 +1,23 @@
-import { Hero } from '@/components/HeroSimple'
-import { FeaturedProjects } from '@/components/FeaturedProjects'
-import { CTASection } from '@/components/CTASection'
+import { getAllPosts } from '@/lib/blog'
+import { Basecamp } from '@/components/home/Basecamp'
+import { Readings } from '@/components/home/Readings'
+import { TrailLogSection } from '@/components/home/TrailLogSection'
+import { Waypoints } from '@/components/home/Waypoints'
+import { DeepSurvey } from '@/components/explainers/DeepSurvey'
+import { Logbook } from '@/components/home/Logbook'
+import { Signal } from '@/components/home/Signal'
 
-export default function Home() {
+export default async function Home() {
+  const posts = await getAllPosts()
   return (
-    <div className="flex flex-col">
-      <Hero />
-      <FeaturedProjects />
-      <CTASection />
-    </div>
+    <>
+      <Basecamp />
+      <Readings />
+      <TrailLogSection />
+      <Waypoints />
+      <DeepSurvey />
+      <Logbook posts={posts} />
+      <Signal />
+    </>
   )
 }
